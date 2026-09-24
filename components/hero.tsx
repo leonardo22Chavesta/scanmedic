@@ -46,8 +46,8 @@ export function Hero() {
           </dl>
         </div>
 
-        <div className="relative -mx-4 aspect-[4/3.6] sm:-mx-6 lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:aspect-auto lg:w-[54%]">
-          <div className="absolute inset-0 mask-b-from-85% max-lg:mask-t-from-92% lg:mask-b-from-90% lg:mask-l-from-72%">
+        <div className="relative -mx-4 aspect-[16/10] sm:-mx-6 lg:absolute lg:right-0 lg:top-0 lg:mx-0 lg:aspect-auto lg:h-[86%] lg:w-[54%]">
+          <div className="absolute inset-0 mask-b-from-85% max-lg:mask-t-from-92% lg:mask-b-from-80% lg:mask-l-from-72%">
             <Image
               src="/images/hero-siemens.jpg"
               alt="Tecnólogo de Scan Medic preparando a un paciente en el resonador Siemens"
@@ -57,7 +57,7 @@ export function Hero() {
               className="object-cover object-[35%_top] saturate-[1.08] contrast-[1.03]"
             />
           </div>
-          <div className="absolute bottom-4 left-4 flex items-center gap-4 rounded-xl bg-white/90 p-4 pr-6 shadow-[0_20px_50px_-20px_rgba(46,56,88,0.35)] backdrop-blur sm:left-6 lg:bottom-10 lg:left-auto lg:right-8">
+          <div className="absolute bottom-4 left-4 flex items-center gap-4 rounded-xl bg-white/90 p-4 pr-6 shadow-[0_20px_50px_-20px_rgba(46,56,88,0.35)] backdrop-blur sm:left-6 lg:bottom-6 lg:left-auto lg:right-8">
             <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal/40 text-brand">
               <Volume2 className="h-5 w-5" aria-hidden="true" />
             </span>
