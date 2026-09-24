@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-quicksand), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-prata), ui-serif, Georgia, serif;
+  --color-navy: #2e3858;
+  --color-brand: #4b5a84;
+  --color-accent: #4b5a84;
+  --color-teal: #add3d9;
+  --color-teal-deep: #86babf;
+  --color-glow: #86babf;
+  --color-rose: #d87cd8;
+  --color-ice: #f4f8f9;
+  --color-ink: #33373d;
+  --color-muted: #707477;
+  --color-mint: #5f9aa0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: #33373d;
+}
+
+::selection {
+  background: #add3d9;
+  color: #2e3858;
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(75, 90, 132, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.zone {
+  cursor: pointer;
+  fill: #add3d9;
+  fill-opacity: 0;
+  stroke: #86babf;
+  stroke-opacity: 0;
+  stroke-width: 3;
+  transition:
+    fill-opacity 0.25s ease,
+    stroke-opacity 0.25s ease,
+    fill 0.25s ease;
+  outline: none;
+}
+
+.zone:hover,
+.zone:focus-visible {
+  fill-opacity: 0.35;
+  stroke-opacity: 0.9;
+}
+
+.zone[data-active="true"] {
+  fill: #d87cd8;
+  stroke: #d87cd8;
+  fill-opacity: 0.55;
+  stroke-opacity: 1;
+}
+
+.pulse-ring {
+  animation: pulse-ring 2.4s ease-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.rise {
+  animation: rise 0.6s ease both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rise,
+  .pulse-ring,
+  .marquee {
+    animation: none;
+  }
+}
