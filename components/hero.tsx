@@ -1,73 +1,118 @@
 "use client";
 
 import Image from "next/image";
+import { motion, type Variants } from "framer-motion";
 import { ArrowRight, Volume2 } from "lucide-react";
 import { Button } from "@/components/button";
 import { useBooking } from "@/components/booking-provider";
+import { EcgLine } from "@/components/ecg-line";
 import { stats } from "@/lib/content";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   const { openBooking } = useBooking();
+  const container: Variants = {
+    hidden: {},
+    show: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } },
+  };
+  const item: Variants = {
+    hidden: { opacity: 0, y: 28 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
+  };
 
   return (
-    <section id="inicio" className="relative overflow-hidden bg-white">
-      <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-teal/25 blur-3xl" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-12 sm:px-6 lg:static lg:grid-cols-2 lg:pb-28 lg:pt-20">
-        <div className="rise relative z-10">
-          <p className="inline-flex items-center gap-2 rounded-full bg-ice px-4 py-1.5 text-xs font-semibold text-brand">
-            <span className="h-1.5 w-1.5 rounded-full bg-rose" aria-hidden="true" />
-            Resonancia Magnética · Santiago de Surco, Lima
-          </p>
-          <h1 className="mt-6 font-display text-4xl leading-[1.1] text-navy sm:text-6xl">
-            Un diagnóstico <span className="text-teal-deep">eficaz</span> y preciso
-          </h1>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
+    <section id="inicio" className="relative isolate overflow-hidden bg-navy text-white">
+      <motion.div
+        className="absolute inset-0 -z-10"
+        initial={{ scale: 1.18 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 2.6, ease: EASE }}
+      >
+        <Image
+          src="/images/fotos/scan-medic-104.jpg"
+          alt="Resonador Siemens MAGNETOM Aera de Scan Medic"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[70%_center]"
+        />
+      </motion.div>
+      <div
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/95 via-navy/80 to-navy/65 lg:bg-gradient-to-r lg:from-navy lg:from-0% lg:via-navy/80 lg:via-50% lg:to-navy/10"
+        aria-hidden="true"
+      />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-navy/90 to-transparent" aria-hidden="true" />
+
+      <motion.div
+        className="relative mx-auto flex min-h-[calc(100svh-5rem)] max-w-7xl flex-col justify-center px-4 py-6 sm:px-6 sm:py-10 lg:py-8"
+        variants={container}
+        initial="hidden"
+        animate="show"
+      >
+        <motion.p
+          variants={item}
+          className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-teal backdrop-blur sm:px-4 sm:text-xs"
+        >
+          <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose opacity-75" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-rose" />
+          </span>
+          Resonancia Magnética · Santiago de Surco, Lima
+        </motion.p>
+        <motion.h1 variants={item} className="mt-3 max-w-2xl font-display text-[2rem] leading-[1.08] sm:mt-5 sm:text-6xl lg:max-w-4xl">
+          Un diagnóstico <span className="text-teal">eficaz</span> y preciso
+        </motion.h1>
+        <motion.p variants={item} className="mt-3 max-w-xl text-sm leading-relaxed text-white/80 max-sm:[@media(max-height:600px)]:hidden sm:mt-5 sm:text-lg">
+          <span className="sm:hidden">Expertos en Resonancia Magnética con un resonador Siemens de 1.5T, ideal para pacientes claustrofóbicos, adultos mayores y niños.</span>
+          <span className="hidden sm:inline">
             Ponemos a tu disposición al mejor equipo de profesionales expertos en Resonancia Magnética, con un resonador Siemens de 1.5T
             ideal para pacientes claustrofóbicos, adultos mayores y niños.
-          </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Button onClick={() => openBooking()}>
-              Reservar cita
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-            <Button variant="secondary" onClick={() => document.getElementById("examenes")?.scrollIntoView()}>
-              Ver exámenes
-            </Button>
-          </div>
+          </span>
+        </motion.p>
+        <motion.div variants={item} className="mt-5 grid grid-cols-2 gap-3 sm:mt-7 sm:flex">
+          <Button variant="light" className="px-4 sm:px-6" onClick={() => openBooking()}>
+            Reservar cita
+            <ArrowRight className="h-4 w-4" />
+          </Button>
+          <Button
+            className="border border-white/30 bg-white/5 px-4 text-white backdrop-blur hover:bg-white/15 sm:px-6"
+            onClick={() => document.getElementById("examenes")?.scrollIntoView()}
+          >
+            Ver exámenes
+          </Button>
+        </motion.div>
 
-          <dl className="mt-14 grid grid-cols-2 gap-6 border-t border-slate-100 pt-8 sm:grid-cols-4">
+        <motion.div variants={item} className="-mx-4 mt-3 text-teal sm:-mx-6 sm:mt-6 lg:mr-[-20vw]">
+          <EcgLine beats={3} delay={0.5} className="h-10 drop-shadow-[0_0_10px_rgba(173,211,217,0.6)] sm:hidden" />
+          <EcgLine beats={7} delay={0.5} className="hidden h-20 drop-shadow-[0_0_10px_rgba(173,211,217,0.6)] sm:block" />
+        </motion.div>
+
+        <div className="mt-2 flex flex-col gap-6 sm:mt-4 lg:flex-row lg:items-end lg:justify-between">
+          <dl className="grid flex-1 grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4 sm:gap-6 lg:max-w-2xl">
             {stats.map((stat) => (
-              <div key={stat.label}>
+              <motion.div key={stat.label} variants={item}>
                 <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-display text-2xl text-navy">{stat.value}</dd>
-                <dd className="mt-1 text-xs leading-snug text-muted">{stat.label}</dd>
-              </div>
+                <dd className="font-display text-xl sm:text-2xl">{stat.value}</dd>
+                <dd className="mt-0.5 text-[11px] leading-snug text-white/70 sm:mt-1 sm:text-xs">{stat.label}</dd>
+              </motion.div>
             ))}
           </dl>
-        </div>
 
-        <div className="relative -mx-4 aspect-[16/10] sm:-mx-6 lg:absolute lg:right-0 lg:top-0 lg:mx-0 lg:aspect-auto lg:h-[86%] lg:w-[54%]">
-          <div className="absolute inset-0 mask-b-from-85% max-lg:mask-t-from-92% lg:mask-b-from-80% lg:mask-l-from-72%">
-            <Image
-              src="/images/hero-siemens.jpg"
-              alt="Tecnólogo de Scan Medic preparando a un paciente en el resonador Siemens"
-              fill
-              priority
-              sizes="(min-width: 1024px) 54vw, 100vw"
-              className="object-cover object-[35%_top] saturate-[1.08] contrast-[1.03]"
-            />
-          </div>
-          <div className="absolute bottom-4 left-4 flex items-center gap-4 rounded-xl bg-white/90 p-4 pr-6 shadow-[0_20px_50px_-20px_rgba(46,56,88,0.35)] backdrop-blur sm:left-6 lg:bottom-6 lg:left-auto lg:right-8">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal/40 text-brand">
+          <motion.div
+            variants={item}
+            className="hidden w-fit items-center gap-4 rounded-xl border border-white/15 bg-white/10 p-4 pr-6 backdrop-blur-md sm:flex"
+          >
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal/30 text-teal">
               <Volume2 className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-sm font-bold text-navy">Tecnología Quiet Suite</p>
-              <p className="text-xs text-muted">Hasta 99% menos ruido</p>
+              <p className="text-sm font-bold">Tecnología Quiet Suite</p>
+              <p className="text-xs text-white/70">Hasta 99% menos ruido</p>
             </div>
-          </div>
+          </motion.div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Reveal } from "@/components/reveal";
 import { partners } from "@/lib/content";
 
 export function Partners() {
@@ -10,7 +11,7 @@ export function Partners() {
         <p id="alianzas" className="text-center text-xs font-bold uppercase tracking-[0.2em] text-teal-deep">
           Alianzas y convenios
         </p>
-        <div className="marquee-mask mt-8 overflow-hidden">
+        <Reveal className="marquee-mask mt-8 overflow-hidden">
           <ul className="marquee flex w-max items-center hover:[animation-play-state:paused]">
             {loop.map((partner, i) => (
               <li
@@ -28,7 +29,7 @@ export function Partners() {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

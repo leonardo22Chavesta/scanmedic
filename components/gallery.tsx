@@ -4,9 +4,9 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
+import { RevealGroup, RevealItem } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { gallery } from "@/lib/content";
-import { cn } from "@/lib/cn";
 
 export function Gallery() {
   const [index, setIndex] = useState<number | null>(null);
@@ -25,7 +25,7 @@ export function Gallery() {
   const current = index === null ? null : gallery[index];
 
   return (
-    <section id="nuestro-trabajo" className="scroll-mt-20 bg-ice py-20 sm:py-28">
+    <section id="nuestro-trabajo" className="scroll-mt-20 bg-ice py-16 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
@@ -35,29 +35,30 @@ export function Gallery() {
           />
         </div>
 
-        <div className="mt-12 grid auto-rows-[240px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <RevealGroup className="mt-10 grid grid-cols-2 auto-rows-[140px] gap-3 sm:mt-12 sm:auto-rows-[240px] sm:gap-4 lg:grid-cols-4" stagger={0.1}>
           {gallery.map((item, i) => (
-            <button
-              key={item.src}
+            <RevealItem key={item.src} from="scale" className={item.span}>
+              <button
               type="button"
               onClick={() => setIndex(i)}
-              className={cn("group relative overflow-hidden rounded-xl bg-white", item.span)}
+              className="group relative h-full w-full overflow-hidden rounded-xl bg-white"
               aria-label={`Ampliar: ${item.alt}`}
             >
               <Image
                 src={item.src}
                 alt={item.alt}
                 fill
-                sizes="(min-width: 1024px) 50vw, (min-width: 640px) 50vw, 100vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes={i === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
+                className={`object-cover ${item.position} transition-transform duration-700 group-hover:scale-105`}
               />
               <span className="absolute inset-0 bg-navy/0 transition-colors duration-300 group-hover:bg-navy/25" />
               <span className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-navy opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                 <Expand className="h-4 w-4" aria-hidden="true" />
               </span>
-            </button>
+              </button>
+            </RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       </div>
 
       <AnimatePresence>
@@ -79,7 +80,7 @@ export function Gallery() {
               className="relative aspect-[4/3] w-full max-w-4xl overflow-hidden rounded-xl"
               onClick={(event) => event.stopPropagation()}
             >
-              <Image src={current.src} alt={current.alt} fill sizes="90vw" className="object-cover" />
+              <Image src={current.src} alt={current.alt} fill sizes="90vw" className="object-contain" />
             </motion.div>
             <button
               type="button"

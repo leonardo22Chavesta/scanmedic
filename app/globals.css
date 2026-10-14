@@ -23,6 +23,21 @@ html {
 body {
   background: #ffffff;
   color: #33373d;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Reveal animations slide content in from the sides; never let that widen the page on phones. */
+html,
+body {
+  overflow-x: clip;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 ::selection {
@@ -79,6 +94,18 @@ body {
   }
 }
 
+.ecg-pulse {
+  stroke-dasharray: 0.12 0.88;
+  stroke-dashoffset: 1;
+  animation: ecg-pulse 3.2s linear infinite;
+}
+
+@keyframes ecg-pulse {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 .rise {
   animation: rise 0.6s ease both;
 }
@@ -117,6 +144,7 @@ body {
   }
 
   .rise,
+  .ecg-pulse,
   .pulse-ring,
   .marquee {
     animation: none;

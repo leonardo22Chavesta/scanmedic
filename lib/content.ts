@@ -48,7 +48,7 @@ export const zones: Zone[] = [
     label: "Tórax",
     short: "Tórax",
     description: "Mediastino, esternón y pared torácica para estudios traumáticos y oncológicos.",
-    image: "/images/cuerpo.png",
+    image: "/images/zonas/torax.svg",
     studies: ["Mediastino", "Esternón", "Pared Torácica Traumática", "Pared Torácica Oncológica", "Parrilla Costal"],
   },
   {
@@ -56,7 +56,7 @@ export const zones: Zone[] = [
     label: "Mamas",
     short: "Mamas",
     description: "Evaluación bilateral de mama, con protocolo para prótesis y seguimiento oncológico.",
-    image: "/images/cuerpo.png",
+    image: "/images/zonas/mamas.svg",
     studies: ["Mama Bilateral (Prótesis)", "Mama Oncológica"],
   },
   {
@@ -81,7 +81,7 @@ export const zones: Zone[] = [
     label: "Abdomen",
     short: "Abdomen",
     description: "Hígado, vías biliares, páncreas, riñones y glándulas suprarrenales.",
-    image: "/images/abdomen-pelvis.png",
+    image: "/images/zonas/abdomen.svg",
     studies: [
       "Abdomen superior",
       "Abdomen total",
@@ -100,7 +100,7 @@ export const zones: Zone[] = [
     label: "Pelvis",
     short: "Pelvis",
     description: "Pelvis ósea, órganos pélvicos y próstata multiparamétrica.",
-    image: "/images/abdomen-pelvis.png",
+    image: "/images/zonas/pelvis.svg",
     studies: [
       "Abdomen Inferior o Pelvis",
       "Pelvis Ósea",
@@ -116,7 +116,7 @@ export const zones: Zone[] = [
     label: "Músculo Esquelético Superior",
     short: "Brazos",
     description: "Hombro, codo, muñeca y mano con antenas dedicadas de 16 a 18 elementos.",
-    image: "/images/cuerpo.png",
+    image: "/images/zonas/superior.svg",
     studies: [
       "Cintura Escapular",
       "Hombro",
@@ -133,7 +133,7 @@ export const zones: Zone[] = [
     label: "Músculo Esquelético Inferior",
     short: "Piernas",
     description: "Cadera, rodilla, tobillo y pie, incluida la artroresonancia de rodilla.",
-    image: "/images/cuerpo.png",
+    image: "/images/zonas/inferior.svg",
     studies: [
       "Cintura Pélvica",
       "Articulaciones sacro ilíacas",
@@ -156,7 +156,7 @@ export const zones: Zone[] = [
     label: "Estudios Especiales",
     short: "Especiales",
     description: "Estudios vasculares y cardíacos de alta complejidad.",
-    image: "/images/cuerpo.png",
+    image: "/images/zonas/especiales.svg",
     studies: ["Aorta Torácica", "Aorta Abdominal", "Corazón Morfológico"],
   },
 ];
@@ -209,11 +209,16 @@ export const technology = [
 ];
 
 export const gallery = [
-  { src: "/images/nosotros_2.jpg", alt: "Resonador Siemens MAGNETOM Aera de Scan Medic", span: "sm:col-span-2 lg:row-span-2" },
-  { src: "/images/nosotros_1.jpg", alt: "Tecnólogo médico revisando secuencias de resonancia", span: "" },
-  { src: "/images/cabeza-1.jpg", alt: "Antenas dedicadas de cabeza y rodilla", span: "" },
-  { src: "/images/nosotros-2.jpg", alt: "Equipo de Scan Medic en la sede de Surco", span: "" },
-  { src: "/images/bienvenido.jpg", alt: "Recepción de Scan Medic", span: "" },
+  {
+    src: "/images/fotos/scan-medic-82.jpg",
+    alt: "Sala de resonancia con cielo iluminado y resonador Siemens MAGNETOM Aera",
+    span: "col-span-2 row-span-2",
+    position: "object-center",
+  },
+  { src: "/images/fotos/scan-medic-124.jpg", alt: "Tecnóloga colocando la antena de muñeca a una paciente", span: "", position: "object-[30%_center]" },
+  { src: "/images/fotos/scan-medic-16.jpg", alt: "Tecnóloga preparando a una paciente con la antena de tórax", span: "", position: "object-[center_55%]" },
+  { src: "/images/fotos/scan-medic-58.jpg", alt: "Tecnóloga junto a una paciente en el resonador", span: "", position: "object-[70%_center]" },
+  { src: "/images/fotos/scan-medic-81.jpg", alt: "Paciente con antena de cabeza ingresando al resonador", span: "", position: "object-[45%_70%]" },
 ];
 
 export const partners = [

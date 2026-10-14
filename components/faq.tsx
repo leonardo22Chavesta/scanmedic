@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { faqs } from "@/lib/content";
+import { RevealGroup, RevealItem } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { cn } from "@/lib/cn";
 
@@ -11,18 +12,18 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="preguntas-frecuentes" className="scroll-mt-20 bg-white py-20 sm:py-28">
+    <section id="preguntas-frecuentes" className="scroll-mt-20 bg-white py-16 sm:py-28">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]">
         <SectionHeading
           eyebrow="Preguntas frecuentes"
           title="Antes de tu estudio"
           text="Resolvemos las dudas más comunes. Antes de tu cita te daremos todas las indicaciones para un estudio exitoso."
         />
-        <div className="divide-y divide-slate-100 border-y border-slate-100">
+        <RevealGroup className="divide-y divide-slate-100 border-y border-slate-100" stagger={0.08}>
           {faqs.map((item, index) => {
             const isOpen = open === index;
             return (
-              <div key={item.question}>
+              <RevealItem key={item.question}>
                 <button
                   type="button"
                   className="flex w-full items-center justify-between gap-6 py-5 text-left"
@@ -52,10 +53,10 @@ export function Faq() {
                     </motion.div>
                   ) : null}
                 </AnimatePresence>
-              </div>
+              </RevealItem>
             );
           })}
-        </div>
+        </RevealGroup>
       </div>
     </section>
   );

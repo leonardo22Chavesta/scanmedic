@@ -34,7 +34,7 @@ export function Navbar() {
             <Phone className="h-4 w-4 text-teal-deep" aria-hidden="true" />
             {contact.phones[1]}
           </a>
-          <Button className="hidden sm:inline-flex" onClick={() => openBooking()}>
+          <Button className="whitespace-nowrap px-4 sm:px-6" onClick={() => openBooking()}>
             Reservar cita
           </Button>
           <button

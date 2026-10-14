@@ -15,7 +15,7 @@ export function Logo({ light = false }: { light?: boolean }) {
           );
         })}
       </svg>
-      <span className={cn("font-display text-xl tracking-tight", light ? "text-white" : "text-navy")}>Scan Medic</span>
+      <span className={cn("whitespace-nowrap font-display text-xl tracking-tight", light ? "text-white" : "text-navy")}>Scan Medic</span>
     </span>
   );
 }
