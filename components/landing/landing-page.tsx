@@ -314,12 +314,12 @@ export function LandingPage({ landing }: { landing: Landing }) {
               </div>
               <h2 className="mt-6 max-w-2xl font-display text-3xl leading-tight sm:text-[2.6rem]">{copy.testimonialsTitle}</h2>
             </Reveal>
-            <RevealGroup className="no-scrollbar -mx-4 mt-10 flex gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 md:mx-0 md:mt-12 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
+            <RevealGroup className="mt-10 grid gap-4 sm:mt-12 md:grid-cols-3 md:gap-5">
               {copy.testimonials.map((item) => (
                 <RevealItem
                   as="article"
                   key={item.name}
-                  className="flex w-[85%] shrink-0 flex-col rounded-3xl border border-white/10 bg-white/[0.06] p-6 sm:w-[60%] sm:p-7 md:w-auto backdrop-blur transition-colors hover:bg-white/10"
+                  className="flex flex-col rounded-3xl border border-white/10 bg-white/[0.06] p-6 sm:p-7 backdrop-blur transition-colors hover:bg-white/10"
                 >
                   <Stars />
                   <h3 className="mt-5 text-lg font-bold text-teal">{item.title}</h3>
