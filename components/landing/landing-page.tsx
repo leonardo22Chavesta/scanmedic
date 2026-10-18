@@ -105,12 +105,14 @@ export function LandingPage({ landing }: { landing: Landing }) {
           <div className="absolute -right-32 top-1/4 -z-10 h-96 w-96 rounded-full bg-teal/20 blur-3xl" aria-hidden="true" />
 
           <header className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 pt-5 sm:px-6 sm:pt-7">
-            <Logo light />
+            <span className="[&_svg]:h-7 [&_svg]:w-7 [&>span]:gap-2 [&_span_span]:text-lg sm:[&_svg]:h-9 sm:[&_svg]:w-9 sm:[&_span_span]:text-xl">
+              <Logo light />
+            </span>
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-bold text-white backdrop-blur transition-colors hover:bg-teal hover:text-navy sm:px-6 sm:py-3 sm:text-sm"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 bg-white/10 px-3 py-2 text-[11px] min-[380px]:px-4 min-[380px]:py-2.5 min-[380px]:text-xs font-bold text-white backdrop-blur transition-colors hover:bg-teal hover:text-navy sm:px-6 sm:py-3 sm:text-sm"
             >
               <WhatsAppIcon className="h-4 w-4" />
               {copy.headerCta}
@@ -223,8 +225,8 @@ export function LandingPage({ landing }: { landing: Landing }) {
               </Reveal>
             </div>
             <Reveal from="right" className="relative">
-              <div className="absolute -right-4 -top-4 h-full w-full rounded-[2rem] bg-teal/40 sm:-right-6 sm:-top-6" aria-hidden="true" />
-              <div className="dot-grid absolute -bottom-6 -left-6 h-32 w-32 rounded-2xl" aria-hidden="true" />
+              <div className="absolute -right-2 -top-2 h-full w-full rounded-[2rem] bg-teal/40 sm:-right-6 sm:-top-6" aria-hidden="true" />
+              <div className="dot-grid absolute -bottom-6 -left-6 hidden h-32 w-32 rounded-2xl sm:block" aria-hidden="true" />
               <div className="relative aspect-[570/440] overflow-hidden rounded-[2rem] shadow-xl">
                 <Image
                   src="/images/landing/resonancia-rodilla-scan-medic.webp"
@@ -245,19 +247,19 @@ export function LandingPage({ landing }: { landing: Landing }) {
               <h2 className="font-display text-3xl leading-tight text-navy sm:text-[2.6rem]">{copy.specialtiesTitle}</h2>
               <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{copy.specialtiesText}</p>
             </Reveal>
-            <RevealGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <RevealGroup className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 lg:grid-cols-4">
               {copy.specialties.map((item) => (
                 <RevealItem
                   as="article"
                   key={item.title}
-                  className="group relative overflow-hidden rounded-3xl border border-slate-100 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal hover:shadow-[0_24px_50px_-28px_rgba(46,56,88,0.5)]"
+                  className="group relative overflow-hidden rounded-3xl border border-slate-100 bg-white p-4 transition-all sm:p-6 duration-300 hover:-translate-y-1 hover:border-teal hover:shadow-[0_24px_50px_-28px_rgba(46,56,88,0.5)]"
                 >
-                  <div className="relative mx-auto aspect-square w-40 transition-transform duration-500 group-hover:scale-105">
+                  <div className="relative mx-auto aspect-square w-24 transition-transform sm:w-40 duration-500 group-hover:scale-105">
                     <div className="absolute inset-4 rounded-full bg-teal/25" aria-hidden="true" />
-                    <Image src={item.image} alt="" fill sizes="160px" className="object-contain" />
+                    <Image src={item.image} alt="" fill sizes="(min-width: 640px) 160px, 96px" className="object-contain" />
                   </div>
-                  <h3 className="mt-5 font-display text-2xl text-navy">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.items.join(" ")}</p>
+                  <h3 className="mt-3 font-display text-lg text-navy sm:mt-5 sm:text-2xl">{item.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted sm:mt-2 sm:text-sm">{item.items.join(" ")}</p>
                 </RevealItem>
               ))}
             </RevealGroup>
@@ -280,10 +282,10 @@ export function LandingPage({ landing }: { landing: Landing }) {
                   className="object-cover"
                 />
               </div>
-              <div className="absolute -bottom-6 left-1/2 flex w-[85%] -translate-x-1/2 items-center justify-around gap-6 rounded-2xl bg-white px-6 py-4 shadow-[0_20px_40px_-20px_rgba(46,56,88,0.45)] ring-1 ring-slate-100">
-                <Image src="/images/landing/indeci.webp" alt="INDECI" width={250} height={77} className="h-9 w-auto object-contain sm:h-11" />
+              <div className="absolute -bottom-6 left-1/2 flex w-[90%] -translate-x-1/2 items-center justify-around gap-3 rounded-2xl bg-white px-4 py-3 sm:w-[85%] sm:gap-6 sm:px-6 sm:py-4 shadow-[0_20px_40px_-20px_rgba(46,56,88,0.45)] ring-1 ring-slate-100">
+                <Image src="/images/landing/indeci.webp" alt="INDECI" width={250} height={77} className="h-7 w-auto max-w-[44%] object-contain sm:h-11" />
                 <span className="h-8 w-px bg-slate-200" aria-hidden="true" />
-                <Image src="/images/landing/minsa.webp" alt="MINSA" width={500} height={134} className="h-9 w-auto object-contain sm:h-11" />
+                <Image src="/images/landing/minsa.webp" alt="MINSA" width={500} height={134} className="h-7 w-auto max-w-[44%] object-contain sm:h-11" />
               </div>
             </Reveal>
             <div>
@@ -312,12 +314,12 @@ export function LandingPage({ landing }: { landing: Landing }) {
               </div>
               <h2 className="mt-6 max-w-2xl font-display text-3xl leading-tight sm:text-[2.6rem]">{copy.testimonialsTitle}</h2>
             </Reveal>
-            <RevealGroup className="mt-12 grid gap-5 md:grid-cols-3">
+            <RevealGroup className="no-scrollbar -mx-4 mt-10 flex gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 md:mx-0 md:mt-12 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
               {copy.testimonials.map((item) => (
                 <RevealItem
                   as="article"
                   key={item.name}
-                  className="flex flex-col rounded-3xl border border-white/10 bg-white/[0.06] p-7 backdrop-blur transition-colors hover:bg-white/10"
+                  className="flex w-[85%] shrink-0 flex-col rounded-3xl border border-white/10 bg-white/[0.06] p-6 sm:w-[60%] sm:p-7 md:w-auto backdrop-blur transition-colors hover:bg-white/10"
                 >
                   <Stars />
                   <h3 className="mt-5 text-lg font-bold text-teal">{item.title}</h3>
@@ -352,7 +354,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
               </Reveal>
             </div>
             <Reveal from="right" className="relative">
-              <div className="absolute -bottom-4 -left-4 h-full w-full rounded-[2rem] bg-rose/20 sm:-bottom-6 sm:-left-6" aria-hidden="true" />
+              <div className="absolute -bottom-2 -left-2 h-full w-full rounded-[2rem] bg-rose/20 sm:-bottom-6 sm:-left-6" aria-hidden="true" />
               <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl lg:aspect-[5/4]">
                 <Image src="/images/landing/contacto.jpg" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-[30%_center]" />
               </div>
