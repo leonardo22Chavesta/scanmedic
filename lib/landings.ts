@@ -20,6 +20,7 @@ export type Landing = {
   contactTitle: string;
   showPromo: boolean;
   video: { url: string; poster: string };
+  showPromoBar: boolean;
   priceQuestion: string;
 };
 
@@ -27,6 +28,7 @@ export const landings: Landing[] = [
   {
     slug: "resonancia-mama-lima",
     video: VIDEO_SCAN,
+    showPromoBar: false,
     metaTitle: "resonancia mama lima – Resonancia Magnetica en Surco, Lima",
     title: "Obtén tu resonancia de mama en 24 horas",
     contactTitle: "Agenda tu resonancia magnética de mama HOY y recibe tus resultados en 24 horas",
@@ -36,6 +38,7 @@ export const landings: Landing[] = [
   {
     slug: "rm-columna-lumbar",
     video: VIDEO_OFERTA,
+    showPromoBar: true,
     metaTitle: "rm columna lumbar – Resonancia Magnetica en Surco, Lima",
     title: "Obtén tu resonancia magnética de Columna y Lumbar en 24 horas",
     contactTitle: "Agenda tu resonancia magnética HOY y recibe tus resultados en 24 horas",
@@ -45,6 +48,7 @@ export const landings: Landing[] = [
   {
     slug: "rm-cabeza",
     video: VIDEO_OFERTA,
+    showPromoBar: true,
     metaTitle: "rm cabeza – Resonancia Magnetica en Surco, Lima",
     title: "Obtén tu resonancia magnética cerebral en 24 horas",
     contactTitle: "Agenda tu resonancia magnética HOY y recibe tus resultados en 24 horas",
@@ -54,6 +58,7 @@ export const landings: Landing[] = [
   {
     slug: "colangioresonancia",
     video: VIDEO_SCAN,
+    showPromoBar: false,
     metaTitle: "colangioresonancia – Resonancia Magnetica en Surco, Lima",
     title: "Obtén tu colangioresonancia en 24 horas",
     contactTitle: "Agenda tu resonancia magnética HOY y recibe tus resultados en 24 horas",
@@ -63,6 +68,7 @@ export const landings: Landing[] = [
   {
     slug: "rodilla",
     video: VIDEO_OFERTA,
+    showPromoBar: true,
     metaTitle: "rodilla – Resonancia Magnetica en Surco, Lima",
     title: "Obtén tu resonancia magnética de Rodilla en 24 horas",
     contactTitle: "Agenda tu resonancia magnética HOY y recibe tus resultados en 24 horas",
@@ -72,6 +78,7 @@ export const landings: Landing[] = [
   {
     slug: "resonancias-magneticas",
     video: VIDEO_SCAN,
+    showPromoBar: false,
     metaTitle: "Resonancias Magneticas – Resonancia Magnetica en Surco, Lima",
     title: "Obtén tu resonancia magnética en 24 horas",
     contactTitle: "Agenda tu resonancia magnética HOY y recibe tus resultados en 24 horas",

@@ -83,30 +83,35 @@ function Eyebrow({ children, light = false }: { children: React.ReactNode; light
   );
 }
 
+// En móvil la portada aparece quieta: anula la animación de entrada de Reveal.
+const HERO_STATIC_MOBILE = "max-md:opacity-100! max-md:transform-none!";
+
 export function LandingPage({ landing }: { landing: Landing }) {
   const loop = [...partners, ...partners];
 
   return (
     <>
-      {/* Franja de promo fija arriba */}
-      <a
-        href={WHATSAPP_URL}
-        target="_blank"
-        rel="noreferrer"
-        className="group sticky top-0 z-50 flex items-center justify-center gap-2.5 border-b border-white/10 bg-brand px-4 py-2.5 text-sm text-white shadow-[0_6px_20px_-12px_rgba(0,0,0,0.5)] transition-colors hover:bg-navy sm:gap-3 sm:text-[15px]"
-      >
-        <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-          <span className="absolute inset-0 animate-ping rounded-full bg-teal opacity-75" />
-          <span className="relative h-2 w-2 rounded-full bg-teal" />
-        </span>
-        <span>
-          {copy.promoText} <strong className="font-bold text-teal">{copy.promoPrice}</strong>
-        </span>
-        <span className="hidden items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-xs font-bold transition-colors group-hover:bg-teal group-hover:text-navy sm:inline-flex">
-          {copy.headerCta}
-          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
-        </span>
-      </a>
+      {/* Franja de promo fija arriba (solo en las landings con oferta) */}
+      {landing.showPromoBar ? (
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="group sticky top-0 z-50 flex items-center justify-center gap-2.5 border-b border-white/10 bg-brand px-4 py-2.5 text-sm text-white shadow-[0_6px_20px_-12px_rgba(0,0,0,0.5)] transition-colors hover:bg-navy sm:gap-3 sm:text-[15px]"
+        >
+          <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+            <span className="absolute inset-0 animate-ping rounded-full bg-teal opacity-75 max-md:hidden" />
+            <span className="relative h-2 w-2 rounded-full bg-teal" />
+          </span>
+          <span>
+            {copy.promoText} <strong className="font-bold text-teal">{copy.promoPrice}</strong>
+          </span>
+          <span className="hidden items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-xs font-bold transition-colors group-hover:bg-teal group-hover:text-navy sm:inline-flex">
+            {copy.headerCta}
+            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+          </span>
+        </a>
+      ) : null}
 
       <main id="contenido">
         {/* Portada con barra superior transparente */}
@@ -131,29 +136,29 @@ export function LandingPage({ landing }: { landing: Landing }) {
 
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-32 pt-12 sm:px-6 sm:pb-40 sm:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:pb-44 lg:pt-20">
             <div>
-              <Reveal>
+              <Reveal className={HERO_STATIC_MOBILE}>
                 <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/10 py-1.5 pl-2 pr-4 backdrop-blur">
                   <Stars />
                   <span className="text-xs font-semibold text-white/90 sm:text-sm">{copy.heroProof}</span>
                 </div>
               </Reveal>
-              <Reveal delay={0.08}>
+              <Reveal delay={0.08} className={HERO_STATIC_MOBILE}>
                 <h1 className="mt-6 font-display text-[2.15rem] leading-[1.1] sm:text-5xl lg:text-[3.3rem]">{landing.title}</h1>
               </Reveal>
-              <Reveal delay={0.16}>
+              <Reveal delay={0.16} className={HERO_STATIC_MOBILE}>
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">{copy.heroText}</p>
               </Reveal>
-              <Reveal delay={0.24}>
+              <Reveal delay={0.24} className={HERO_STATIC_MOBILE}>
                 <CheckList items={copy.heroPoints} tone="dark" className="mt-7 sm:text-lg" />
               </Reveal>
-              <Reveal delay={0.32}>
+              <Reveal delay={0.32} className={HERO_STATIC_MOBILE}>
                 <Cta variant="teal" className="mt-9 w-full sm:w-auto">
                   {copy.cta}
                 </Cta>
               </Reveal>
             </div>
 
-            <Reveal from="right" delay={0.2} className="relative">
+            <Reveal from="right" delay={0.2} className={cn("relative", HERO_STATIC_MOBILE)}>
               <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-teal/50 via-white/10 to-rose/40 blur-sm sm:-inset-4" aria-hidden="true" />
               <div className="relative overflow-hidden rounded-[1.6rem] bg-navy shadow-2xl shadow-black/40 ring-1 ring-white/20">
                 <div className="aspect-video">
@@ -164,14 +169,16 @@ export function LandingPage({ landing }: { landing: Landing }) {
                     className="h-full w-full object-cover"
                     controls
                     playsInline
-                    preload="none"
+                    autoPlay
+                    muted
+                    loop
+                    preload="auto"
                   />
                 </div>
               </div>
             </Reveal>
           </div>
           <div className="pointer-events-none absolute inset-x-0 bottom-16 -z-10 text-teal sm:bottom-20" aria-hidden="true">
-            <EcgLine beats={4} delay={0.6} className="h-10 opacity-50 sm:hidden" />
             <EcgLine beats={8} delay={0.6} className="hidden h-16 opacity-50 sm:block" />
           </div>
         </section>
