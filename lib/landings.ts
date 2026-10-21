@@ -1,10 +1,17 @@
 // Textos copiados tal cual de las landings de venta en scanmedic.com.pe/resonancia/<slug>/.
 // Solo cambian el título, la franja de precio, el título de contacto, la promo y una pregunta frecuente.
 
-export const WHATSAPP_URL = "http://wa.link/towq5r";
+export const WHATSAPP_URL = "https://wa.me/51932951986";
 
-// Video de Vimeo de la portada (el mismo en las 6 landings).
-export const VIDEO_EMBED_URL = "https://player.vimeo.com/video/1189569917";
+// Videos de la portada: cada landing usa uno de estos dos.
+const VIDEO_SCAN = {
+  url: "https://res.cloudinary.com/dehmmdpau/video/upload/v1792615292/0505_3.mp4",
+  poster: "/images/videos/portada%20resonancia%20scan.webp",
+};
+const VIDEO_OFERTA = {
+  url: "https://res.cloudinary.com/dehmmdpau/video/upload/v1792616932/0505_6.mp4",
+  poster: "/images/videos/scan%20medic%20resonancia%20oferta.webp",
+};
 
 export type Landing = {
   slug: string;
@@ -12,12 +19,14 @@ export type Landing = {
   title: string;
   contactTitle: string;
   showPromo: boolean;
+  video: { url: string; poster: string };
   priceQuestion: string;
 };
 
 export const landings: Landing[] = [
   {
     slug: "resonancia-mama-lima",
+    video: VIDEO_SCAN,
     metaTitle: "resonancia mama lima – Resonancia Magnetica en Surco, Lima",
     title: "Obtén tu resonancia de mama en 24 horas",
     contactTitle: "Agenda tu resonancia magnética de mama HOY y recibe tus resultados en 24 horas",
@@ -26,6 +35,7 @@ export const landings: Landing[] = [
   },
   {
     slug: "rm-columna-lumbar",
+    video: VIDEO_OFERTA,
     metaTitle: "rm columna lumbar – Resonancia Magnetica en Surco, Lima",
     title: "Obtén tu resonancia magnética de Columna y Lumbar en 24 horas",
     contactTitle: "Agenda tu resonancia magnética HOY y recibe tus resultados en 24 horas",
@@ -34,6 +44,7 @@ export const landings: Landing[] = [
   },
   {
     slug: "rm-cabeza",
+    video: VIDEO_OFERTA,
     metaTitle: "rm cabeza – Resonancia Magnetica en Surco, Lima",
     title: "Obtén tu resonancia magnética cerebral en 24 horas",
     contactTitle: "Agenda tu resonancia magnética HOY y recibe tus resultados en 24 horas",
@@ -42,6 +53,7 @@ export const landings: Landing[] = [
   },
   {
     slug: "colangioresonancia",
+    video: VIDEO_SCAN,
     metaTitle: "colangioresonancia – Resonancia Magnetica en Surco, Lima",
     title: "Obtén tu colangioresonancia en 24 horas",
     contactTitle: "Agenda tu resonancia magnética HOY y recibe tus resultados en 24 horas",
@@ -50,6 +62,7 @@ export const landings: Landing[] = [
   },
   {
     slug: "rodilla",
+    video: VIDEO_OFERTA,
     metaTitle: "rodilla – Resonancia Magnetica en Surco, Lima",
     title: "Obtén tu resonancia magnética de Rodilla en 24 horas",
     contactTitle: "Agenda tu resonancia magnética HOY y recibe tus resultados en 24 horas",
@@ -58,6 +71,7 @@ export const landings: Landing[] = [
   },
   {
     slug: "resonancias-magneticas",
+    video: VIDEO_SCAN,
     metaTitle: "Resonancias Magneticas – Resonancia Magnetica en Surco, Lima",
     title: "Obtén tu resonancia magnética en 24 horas",
     contactTitle: "Agenda tu resonancia magnética HOY y recibe tus resultados en 24 horas",
@@ -71,6 +85,8 @@ export function findLanding(slug: string) {
 }
 
 export const landingCopy = {
+  promoText: "Resonancias desde",
+  promoPrice: "s/490",
   headerCta: "Agendar mi cita ahora",
   cta: "Deseo agendar mi cita",
   heroText: "Agenda en menos de 5 minutos y obtén imágenes claras y precisas para tu médico.",
@@ -94,10 +110,10 @@ export const landingCopy = {
   specialtiesTitle: "Resonancias para cada especialidad médica",
   specialtiesText: "Nuestro equipo médico está listo para atenderte. Tecnología avanzada, sin dolor.",
   specialties: [
-    { title: "RM Cerebral", items: ["Angioresonancia,", "Espectroscopia,", "Hipofisis,", "entre otros"], image: "/images/landing/cerebral.png" },
-    { title: "RM Columna", items: ["Cervical,", "Dorsal,", "Lumbar,", "Panorámica", "entre otros"], image: "/images/landing/columna.png" },
-    { title: "RM Abdominal", items: ["Colangioresonancia,", "Uroresonancia,", "entre otros"], image: "/images/landing/abdominal.png" },
-    { title: "Otros:", items: ["Muñecas,", "Rodillas,", "Mama,", "Prostata,", "Corazon, entre otros"], image: "/images/landing/otros.png" },
+    { title: "RM Cerebral", items: ["Angioresonancia,", "Espectroscopia,", "Hipofisis,", "entre otros"] },
+    { title: "RM Columna", items: ["Cervical,", "Dorsal,", "Lumbar,", "Panorámica", "entre otros"] },
+    { title: "RM Abdominal", items: ["Colangioresonancia,", "Uroresonancia,", "entre otros"] },
+    { title: "Otros:", items: ["Muñecas,", "Rodillas,", "Mama,", "Prostata,", "Corazon, entre otros"] },
   ],
   accreditationsLabel: "Acreditaciones",
   whyTitle: "¿Por que elegirnos?",
@@ -114,19 +130,16 @@ export const landingCopy = {
       title: "Cuidaron a mi mamá",
       quote: "“El personal fue atento y humano. Mi mamá se sintió cómoda y acompañada durante todo el procedimiento. Un servicio de gran calidad.”",
       name: "Dora Díaz",
-      image: "/images/landing/cliente-1.png",
     },
     {
       title: "Servicio rápido y de calidad",
       quote: "“Todo el proceso fue ágil y cómodo, con un personal amable y profesional. Excelente atención, realmente A1. ¡Muy recomendado!”",
       name: "Christian Carlos",
-      image: "/images/landing/cliente-2.png",
     },
     {
       title: "Precios accesibles",
       quote: "“Me explicaron cada paso con claridad. Atención excelente, equipos modernos y precios accesibles. Lo recomiendo con total confianza.”",
       name: "Milagritos Stephany",
-      image: "/images/landing/cliente-3.png",
     },
   ],
   testimonialRole: "Paciente",

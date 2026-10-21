@@ -25,7 +25,7 @@ export function LandingFaq({ items }: LandingFaqProps) {
               isOpen ? "border-teal-deep shadow-[0_18px_40px_-24px_rgba(46,56,88,0.45)]" : "border-slate-200",
             )}
           >
-            <h3>
+            <h2>
               <button
                 type="button"
                 className="flex w-full items-center justify-between gap-6 px-5 py-5 text-left sm:px-7"
@@ -42,7 +42,7 @@ export function LandingFaq({ items }: LandingFaqProps) {
                   <Plus className="h-4 w-4" aria-hidden="true" />
                 </span>
               </button>
-            </h3>
+            </h2>
             <AnimatePresence initial={false}>
               {isOpen ? (
                 <motion.div

@@ -7,7 +7,7 @@ import { CountUp } from "@/components/landing/count-up";
 import { LandingFaq } from "@/components/landing/landing-faq";
 import { cn } from "@/lib/cn";
 import { partners } from "@/lib/content";
-import { VIDEO_EMBED_URL, WHATSAPP_URL, faqsFor, landingCopy as copy, locationPointsFor, type Landing } from "@/lib/landings";
+import { WHATSAPP_URL, faqsFor, landingCopy as copy, locationPointsFor, type Landing } from "@/lib/landings";
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -88,19 +88,29 @@ export function LandingPage({ landing }: { landing: Landing }) {
 
   return (
     <>
+      {/* Franja de promo fija arriba */}
+      <a
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noreferrer"
+        className="group sticky top-0 z-50 flex items-center justify-center gap-2.5 border-b border-white/10 bg-brand px-4 py-2.5 text-sm text-white shadow-[0_6px_20px_-12px_rgba(0,0,0,0.5)] transition-colors hover:bg-navy sm:gap-3 sm:text-[15px]"
+      >
+        <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+          <span className="absolute inset-0 animate-ping rounded-full bg-teal opacity-75" />
+          <span className="relative h-2 w-2 rounded-full bg-teal" />
+        </span>
+        <span>
+          {copy.promoText} <strong className="font-bold text-teal">{copy.promoPrice}</strong>
+        </span>
+        <span className="hidden items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-xs font-bold transition-colors group-hover:bg-teal group-hover:text-navy sm:inline-flex">
+          {copy.headerCta}
+          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+        </span>
+      </a>
+
       <main id="contenido">
         {/* Portada con barra superior transparente */}
         <section className="relative isolate overflow-hidden bg-navy text-white">
-          <div className="absolute inset-0 -z-10">
-            <Image
-              src="/images/fotos/scan-medic-104.jpg"
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-[70%_center]"
-            />
-          </div>
           <div className="absolute inset-0 -z-10 bg-gradient-to-br from-navy via-navy/90 to-brand/80" aria-hidden="true" />
           <div className="absolute -right-32 top-1/4 -z-10 h-96 w-96 rounded-full bg-teal/20 blur-3xl" aria-hidden="true" />
 
@@ -147,13 +157,14 @@ export function LandingPage({ landing }: { landing: Landing }) {
               <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-teal/50 via-white/10 to-rose/40 blur-sm sm:-inset-4" aria-hidden="true" />
               <div className="relative overflow-hidden rounded-[1.6rem] bg-navy shadow-2xl shadow-black/40 ring-1 ring-white/20">
                 <div className="aspect-video">
-                  <iframe
-                    src={VIDEO_EMBED_URL}
+                  <video
+                    src={landing.video.url}
+                    poster={landing.video.poster}
                     title={landing.title}
-                    className="h-full w-full"
-                    allow="fullscreen; picture-in-picture; clipboard-write; encrypted-media"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    loading="lazy"
+                    className="h-full w-full object-cover"
+                    controls
+                    playsInline
+                    preload="none"
                   />
                 </div>
               </div>
@@ -184,13 +195,6 @@ export function LandingPage({ landing }: { landing: Landing }) {
         {/* ¿Te preocupa...? */}
         <section className="px-4 pt-16 sm:px-6 sm:pt-24">
           <Reveal className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand">
-            <Image
-              src="/images/fotos/scan-medic-81.jpg"
-              alt=""
-              fill
-              sizes="(min-width: 1280px) 1280px, 100vw"
-              className="-z-10 object-cover object-[45%_70%] opacity-30 mix-blend-luminosity"
-            />
             <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/90 to-brand/70" aria-hidden="true" />
             <div className="flex min-h-[260px] flex-col items-center justify-center px-6 py-14 text-center sm:min-h-[320px]">
               <h2 className="max-w-3xl font-display text-3xl leading-tight text-white sm:text-5xl">{copy.worry}</h2>
@@ -201,12 +205,17 @@ export function LandingPage({ landing }: { landing: Landing }) {
 
         {/* Así hacemos la diferencia */}
         <section className="py-16 sm:py-24">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <div>
               <Reveal>
                 <h2 className="font-display text-3xl leading-tight text-navy sm:text-[2.6rem]">{copy.differenceTitle}</h2>
               </Reveal>
-              <RevealGroup as="ul" className="mt-8 space-y-3">
+              <Reveal delay={0.1}>
+                <Cta className="mt-9 hidden lg:inline-flex">{copy.cta}</Cta>
+              </Reveal>
+            </div>
+            <div>
+              <RevealGroup as="ul" className="space-y-3">
                 {copy.differencePoints.map((point, i) => (
                   <RevealItem
                     as="li"
@@ -221,22 +230,9 @@ export function LandingPage({ landing }: { landing: Landing }) {
                 ))}
               </RevealGroup>
               <Reveal delay={0.1}>
-                <Cta className="mt-9 w-full sm:w-auto">{copy.cta}</Cta>
+                <Cta className="mt-9 w-full sm:w-auto lg:hidden">{copy.cta}</Cta>
               </Reveal>
             </div>
-            <Reveal from="right" className="relative">
-              <div className="absolute -right-2 -top-2 h-full w-full rounded-[2rem] bg-teal/40 sm:-right-6 sm:-top-6" aria-hidden="true" />
-              <div className="dot-grid absolute -bottom-6 -left-6 hidden h-32 w-32 rounded-2xl sm:block" aria-hidden="true" />
-              <div className="relative aspect-[570/440] overflow-hidden rounded-[2rem] shadow-xl">
-                <Image
-                  src="/images/landing/resonancia-rodilla-scan-medic.webp"
-                  alt="resonancia rodilla scan medic"
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            </Reveal>
           </div>
         </section>
 
@@ -254,11 +250,8 @@ export function LandingPage({ landing }: { landing: Landing }) {
                   key={item.title}
                   className="group relative overflow-hidden rounded-3xl border border-slate-100 bg-white p-4 transition-all sm:p-6 duration-300 hover:-translate-y-1 hover:border-teal hover:shadow-[0_24px_50px_-28px_rgba(46,56,88,0.5)]"
                 >
-                  <div className="relative mx-auto aspect-square w-24 transition-transform sm:w-40 duration-500 group-hover:scale-105">
-                    <div className="absolute inset-4 rounded-full bg-teal/25" aria-hidden="true" />
-                    <Image src={item.image} alt="" fill sizes="(min-width: 640px) 160px, 96px" className="object-contain" />
-                  </div>
-                  <h3 className="mt-3 font-display text-lg text-navy sm:mt-5 sm:text-2xl">{item.title}</h3>
+                  <span className="block h-1 w-10 rounded-full bg-teal transition-all duration-500 group-hover:w-16" aria-hidden="true" />
+                  <h3 className="mt-4 font-display text-lg text-navy sm:mt-5 sm:text-2xl">{item.title}</h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-muted sm:mt-2 sm:text-sm">{item.items.join(" ")}</p>
                 </RevealItem>
               ))}
@@ -271,34 +264,23 @@ export function LandingPage({ landing }: { landing: Landing }) {
 
         {/* Acreditaciones / ¿Por qué elegirnos? */}
         <section className="py-16 sm:py-24">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20">
-            <Reveal from="left" className="relative order-last lg:order-first">
-              <div className="relative aspect-[570/440] overflow-hidden rounded-[2rem] shadow-xl">
-                <Image
-                  src="/images/landing/scan-medic-resonancia.webp"
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="absolute -bottom-6 left-1/2 flex w-[90%] -translate-x-1/2 items-center justify-around gap-3 rounded-2xl bg-white px-4 py-3 sm:w-[85%] sm:gap-6 sm:px-6 sm:py-4 shadow-[0_20px_40px_-20px_rgba(46,56,88,0.45)] ring-1 ring-slate-100">
-                <Image src="/images/landing/indeci.webp" alt="INDECI" width={250} height={77} className="h-7 w-auto max-w-[44%] object-contain sm:h-11" />
-                <span className="h-8 w-px bg-slate-200" aria-hidden="true" />
-                <Image src="/images/landing/minsa.webp" alt="MINSA" width={500} height={134} className="h-7 w-auto max-w-[44%] object-contain sm:h-11" />
-              </div>
-            </Reveal>
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20">
             <div>
               <Reveal>
                 <Eyebrow>{copy.accreditationsLabel}</Eyebrow>
                 <h2 className="mt-4 font-display text-3xl leading-tight text-navy sm:text-[2.6rem]">{copy.whyTitle}</h2>
                 <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{copy.whyText}</p>
               </Reveal>
-              <Reveal delay={0.1}>
-                <CheckList items={copy.whyPoints} className="mt-8" />
+              <Reveal delay={0.2}>
+                <Cta className="mt-9 hidden lg:inline-flex">{copy.cta}</Cta>
+              </Reveal>
+            </div>
+            <div>
+              <Reveal delay={0.1} className="rounded-[2rem] border border-slate-100 bg-ice/60 p-6 sm:p-8">
+                <CheckList items={copy.whyPoints} />
               </Reveal>
               <Reveal delay={0.2}>
-                <Cta className="mt-9 w-full sm:w-auto">{copy.cta}</Cta>
+                <Cta className="mt-9 w-full sm:w-auto lg:hidden">{copy.cta}</Cta>
               </Reveal>
             </div>
           </div>
@@ -309,10 +291,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
           <div className="dot-grid absolute inset-0 -z-10 opacity-40 invert" aria-hidden="true" />
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <Reveal className="flex flex-col items-center text-center">
-              <div className="rounded-2xl bg-white px-5 py-2">
-                <Image src="/images/landing/google.webp" alt="Google" width={400} height={167} className="h-10 w-auto" />
-              </div>
-              <h2 className="mt-6 max-w-2xl font-display text-3xl leading-tight sm:text-[2.6rem]">{copy.testimonialsTitle}</h2>
+              <h2 className="max-w-2xl font-display text-3xl leading-tight sm:text-[2.6rem]">{copy.testimonialsTitle}</h2>
             </Reveal>
             <RevealGroup className="mt-10 grid gap-4 sm:mt-12 md:grid-cols-3 md:gap-5">
               {copy.testimonials.map((item) => (
@@ -325,7 +304,9 @@ export function LandingPage({ landing }: { landing: Landing }) {
                   <h3 className="mt-5 text-lg font-bold text-teal">{item.title}</h3>
                   <p className="mt-3 flex-1 leading-relaxed text-white/80">{item.quote}</p>
                   <div className="mt-6 flex items-center gap-3 border-t border-white/10 pt-5">
-                    <Image src={item.image} alt="" width={90} height={90} className="h-12 w-12 rounded-full ring-2 ring-teal/60" />
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-teal font-display text-lg text-navy" aria-hidden="true">
+                      {item.name.charAt(0)}
+                    </span>
                     <div>
                       <p className="font-bold">{item.name}</p>
                       <p className="text-sm text-white/60">{copy.testimonialRole}</p>
@@ -339,26 +320,25 @@ export function LandingPage({ landing }: { landing: Landing }) {
 
         {/* Ubicación */}
         <section className="py-16 sm:py-24">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
             <div>
               <Reveal>
                 <Eyebrow>{copy.locationLabel}</Eyebrow>
                 <h2 className="mt-4 font-display text-3xl leading-tight text-navy sm:text-[2.4rem]">{landing.contactTitle}</h2>
                 <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{copy.locationText}</p>
               </Reveal>
-              <Reveal delay={0.1}>
-                <CheckList items={locationPointsFor(landing)} className="mt-8" />
-              </Reveal>
               <Reveal delay={0.2}>
-                <Cta className="mt-9 w-full sm:w-auto">{copy.cta}</Cta>
+                <Cta className="mt-9 hidden lg:inline-flex">{copy.cta}</Cta>
               </Reveal>
             </div>
-            <Reveal from="right" className="relative">
-              <div className="absolute -bottom-2 -left-2 h-full w-full rounded-[2rem] bg-rose/20 sm:-bottom-6 sm:-left-6" aria-hidden="true" />
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl lg:aspect-[5/4]">
-                <Image src="/images/landing/contacto.jpg" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-[30%_center]" />
-              </div>
-            </Reveal>
+            <div>
+              <Reveal delay={0.1} className="rounded-[2rem] border border-slate-100 bg-ice/60 p-6 sm:p-8">
+                <CheckList items={locationPointsFor(landing)} />
+              </Reveal>
+              <Reveal delay={0.2}>
+                <Cta className="mt-9 w-full sm:w-auto lg:hidden">{copy.cta}</Cta>
+              </Reveal>
+            </div>
           </div>
         </section>
 
