@@ -1,13 +1,14 @@
 import Image from "next/image";
-import { ArrowRight, Check, Star } from "lucide-react";
+import { ArrowRight, Check, Phone, Star } from "lucide-react";
 import { EcgLine } from "@/components/ecg-line";
 import { Logo } from "@/components/logo";
 import { Reveal, RevealGroup, RevealItem } from "@/components/reveal";
 import { CountUp } from "@/components/landing/count-up";
+import { HeroVideo } from "@/components/landing/hero-video";
 import { LandingFaq } from "@/components/landing/landing-faq";
 import { cn } from "@/lib/cn";
 import { partners } from "@/lib/content";
-import { WHATSAPP_URL, faqsFor, landingCopy as copy, locationPointsFor, type Landing } from "@/lib/landings";
+import { PHONE_URL, WHATSAPP_URL, faqsFor, landingCopy as copy, locationPointsFor, type Landing } from "@/lib/landings";
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -162,18 +163,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
               <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-teal/50 via-white/10 to-rose/40 blur-sm sm:-inset-4" aria-hidden="true" />
               <div className="relative overflow-hidden rounded-[1.6rem] bg-navy shadow-2xl shadow-black/40 ring-1 ring-white/20">
                 <div className="aspect-video">
-                  <video
-                    src={landing.video.url}
-                    poster={landing.video.poster}
-                    title={landing.title}
-                    className="h-full w-full object-cover"
-                    controls
-                    playsInline
-                    autoPlay
-                    muted
-                    loop
-                    preload="auto"
-                  />
+                  <HeroVideo src={landing.video.url} poster={landing.video.poster} title={landing.title} />
                 </div>
               </div>
             </Reveal>
@@ -410,6 +400,15 @@ export function LandingPage({ landing }: { landing: Landing }) {
           <p className="text-sm text-white/60">{copy.copyright}</p>
         </div>
       </footer>
+
+      {/* Llamada flotante */}
+      <a
+        href={PHONE_URL}
+        aria-label="Llamar al 932 951 986"
+        className="fixed bottom-5 left-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-lg shadow-black/20 ring-2 ring-white transition-transform hover:scale-110"
+      >
+        <Phone className="h-6 w-6 fill-current" aria-hidden="true" />
+      </a>
 
       {/* WhatsApp flotante */}
       <a

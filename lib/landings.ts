@@ -2,6 +2,7 @@
 // Solo cambian el título, la franja de precio, el título de contacto, la promo y una pregunta frecuente.
 
 export const WHATSAPP_URL = "https://wa.me/51932951986";
+export const PHONE_URL = "tel:+51932951986";
 
 // Videos de la portada: cada landing usa uno de estos dos.
 const VIDEO_SCAN = {
