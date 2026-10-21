@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type HeroVideoProps = {
   src: string;
@@ -11,11 +11,13 @@ type HeroVideoProps = {
 /**
  * Video de portada que arranca solo, también en móvil.
  * React no escribe `muted` en el HTML del servidor, y sin ese atributo iOS/Android bloquean el autoplay,
- * así que se fuerza aquí y se llama a play(). Si el navegador aún lo bloquea (p. ej. ahorro de batería),
- * arranca con el primer toque en la página.
+ * así que se fuerza aquí y se llama a play().
+ * Si el navegador aún lo bloquea (iPhone en modo ahorro de batería), se muestra el mp4 dentro de un <img>,
+ * que Safari reproduce en bucle y sin sonido como un GIF. Al tocarlo, pasa al video normal con controles.
  */
 export function HeroVideo({ src, poster, title }: HeroVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
+  const [blocked, setBlocked] = useState(false);
 
   useEffect(() => {
     const video = ref.current;
@@ -26,7 +28,13 @@ export function HeroVideo({ src, poster, title }: HeroVideoProps) {
     video.setAttribute("muted", "");
 
     const play = () => {
-      if (video.paused) video.play().catch(() => {});
+      if (!video.paused) return;
+      video
+        .play()
+        .then(() => setBlocked(false))
+        .catch((error: DOMException) => {
+          if (error.name === "NotAllowedError") setBlocked(true);
+        });
     };
     const playOnGesture = () => {
       play();
@@ -49,18 +57,30 @@ export function HeroVideo({ src, poster, title }: HeroVideoProps) {
   }, []);
 
   return (
-    <video
-      ref={ref}
-      src={src}
-      poster={poster}
-      title={title}
-      className="h-full w-full object-cover"
-      controls
-      playsInline
-      autoPlay
-      muted
-      loop
-      preload="auto"
-    />
+    <div className="relative h-full w-full">
+      <video
+        ref={ref}
+        src={src}
+        poster={poster}
+        title={title}
+        className="h-full w-full object-cover"
+        controls={!blocked}
+        playsInline
+        autoPlay
+        muted
+        loop
+        preload="auto"
+      />
+      {blocked ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={src}
+          alt=""
+          className="absolute inset-0 h-full w-full cursor-pointer object-cover"
+          onClick={() => ref.current?.play().then(() => setBlocked(false)).catch(() => {})}
+          onError={() => setBlocked(false)}
+        />
+      ) : null}
+    </div>
   );
 }
