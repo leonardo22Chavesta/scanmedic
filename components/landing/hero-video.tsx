@@ -13,7 +13,7 @@ type HeroVideoProps = {
  * React no escribe `muted` en el HTML del servidor, y sin ese atributo iOS/Android bloquean el autoplay,
  * así que se fuerza aquí y se llama a play().
  * Si el navegador aún lo bloquea (iPhone en modo ahorro de batería), se muestra el mp4 dentro de un <img>,
- * que Safari reproduce en bucle y sin sonido como un GIF. Al tocarlo, pasa al video normal con controles.
+ * que Safari reproduce en bucle y sin sonido como un GIF. Al tocarlo, pasa al video normal. El video no muestra controles.
  */
 export function HeroVideo({ src, poster, title }: HeroVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -64,7 +64,8 @@ export function HeroVideo({ src, poster, title }: HeroVideoProps) {
         poster={poster}
         title={title}
         className="h-full w-full object-cover"
-        controls={!blocked}
+        disablePictureInPicture
+        disableRemotePlayback
         playsInline
         autoPlay
         muted

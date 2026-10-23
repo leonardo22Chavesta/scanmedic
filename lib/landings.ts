@@ -5,12 +5,13 @@ export const WHATSAPP_URL = "https://wa.me/51932951986";
 export const PHONE_URL = "tel:+51932951986";
 
 // Videos de la portada: cada landing usa uno de estos dos.
+// q_auto,w_960 hace que Cloudinary entregue un mp4 H.264 liviano (~3 MB en vez de ~18 MB en HEVC).
 const VIDEO_SCAN = {
-  url: "https://res.cloudinary.com/dehmmdpau/video/upload/v1792615292/0505_3.mp4",
+  url: "https://res.cloudinary.com/dehmmdpau/video/upload/q_auto,w_960/v1792615292/0505_3.mp4",
   poster: "/images/videos/portada%20resonancia%20scan.webp",
 };
 const VIDEO_OFERTA = {
-  url: "https://res.cloudinary.com/dehmmdpau/video/upload/v1792616932/0505_6.mp4",
+  url: "https://res.cloudinary.com/dehmmdpau/video/upload/q_auto,w_960/v1792616932/0505_6.mp4",
   poster: "/images/videos/scan%20medic%20resonancia%20oferta.webp",
 };
 
@@ -78,8 +79,8 @@ export const landings: Landing[] = [
   },
   {
     slug: "resonancias-magneticas",
-    video: VIDEO_SCAN,
-    showPromoBar: false,
+    video: VIDEO_OFERTA,
+    showPromoBar: true,
     metaTitle: "Resonancias Magneticas – Resonancia Magnetica en Surco, Lima",
     title: "Obtén tu resonancia magnética en 24 horas",
     contactTitle: "Agenda tu resonancia magnética HOY y recibe tus resultados en 24 horas",
@@ -118,10 +119,10 @@ export const landingCopy = {
   specialtiesTitle: "Resonancias para cada especialidad médica",
   specialtiesText: "Nuestro equipo médico está listo para atenderte. Tecnología avanzada, sin dolor.",
   specialties: [
-    { title: "RM Cerebral", items: ["Angioresonancia,", "Espectroscopia,", "Hipofisis,", "entre otros"] },
-    { title: "RM Columna", items: ["Cervical,", "Dorsal,", "Lumbar,", "Panorámica", "entre otros"] },
-    { title: "RM Abdominal", items: ["Colangioresonancia,", "Uroresonancia,", "entre otros"] },
-    { title: "Otros:", items: ["Muñecas,", "Rodillas,", "Mama,", "Prostata,", "Corazon, entre otros"] },
+    { title: "RM Cerebral", image: "/images/cabeza.png", items: ["Angioresonancia,", "Espectroscopia,", "Hipofisis,", "entre otros"] },
+    { title: "RM Columna", image: "/images/espalda.png", items: ["Cervical,", "Dorsal,", "Lumbar,", "Panorámica", "entre otros"] },
+    { title: "RM Abdominal", image: "/images/zonas/abdomen.svg", items: ["Colangioresonancia,", "Uroresonancia,", "entre otros"] },
+    { title: "Otros:", image: "/images/zonas/especiales.svg", items: ["Muñecas,", "Rodillas,", "Mama,", "Prostata,", "Corazon, entre otros"] },
   ],
   accreditationsLabel: "Acreditaciones",
   whyTitle: "¿Por que elegirnos?",
@@ -138,16 +139,19 @@ export const landingCopy = {
       title: "Cuidaron a mi mamá",
       quote: "“El personal fue atento y humano. Mi mamá se sintió cómoda y acompañada durante todo el procedimiento. Un servicio de gran calidad.”",
       name: "Dora Díaz",
+      avatar: "/images/testimonios/dora-diaz.png",
     },
     {
       title: "Servicio rápido y de calidad",
       quote: "“Todo el proceso fue ágil y cómodo, con un personal amable y profesional. Excelente atención, realmente A1. ¡Muy recomendado!”",
       name: "Christian Carlos",
+      avatar: "/images/testimonios/christian-carlos.png",
     },
     {
       title: "Precios accesibles",
       quote: "“Me explicaron cada paso con claridad. Atención excelente, equipos modernos y precios accesibles. Lo recomiendo con total confianza.”",
       name: "Milagritos Stephany",
+      avatar: "/images/testimonios/milagritos-stephany.png",
     },
   ],
   testimonialRole: "Paciente",

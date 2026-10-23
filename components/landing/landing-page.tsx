@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { preconnect, preload } from "react-dom";
 import { ArrowRight, Check, Phone, Star } from "lucide-react";
 import { EcgLine } from "@/components/ecg-line";
 import { Logo } from "@/components/logo";
@@ -31,7 +32,7 @@ function Cta({ children, variant = "primary", className }: CtaProps) {
       target="_blank"
       rel="noreferrer"
       className={cn(
-        "group inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-4 text-sm font-bold shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-deep sm:text-base",
+        "btn-agendar-cita group inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-4 text-sm font-bold shadow-lg transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-deep sm:text-base",
         variant === "primary" && "bg-brand text-white shadow-brand/25 hover:bg-navy",
         variant === "light" && "bg-white text-navy shadow-black/10 hover:bg-teal",
         variant === "teal" && "bg-teal text-navy shadow-teal/30 hover:bg-white",
@@ -88,6 +89,9 @@ function Eyebrow({ children, light = false }: { children: React.ReactNode; light
 const HERO_STATIC_MOBILE = "max-md:opacity-100! max-md:transform-none!";
 
 export function LandingPage({ landing }: { landing: Landing }) {
+  // Adelanta la conexión a Cloudinary y la imagen de portada para que el video aparezca antes.
+  preconnect("https://res.cloudinary.com");
+  preload(landing.video.poster, { as: "image", fetchPriority: "high" });
   const loop = [...partners, ...partners];
 
   return (
@@ -98,7 +102,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
           href={WHATSAPP_URL}
           target="_blank"
           rel="noreferrer"
-          className="group sticky top-0 z-50 flex items-center justify-center gap-2.5 border-b border-white/10 bg-brand px-4 py-2.5 text-sm text-white shadow-[0_6px_20px_-12px_rgba(0,0,0,0.5)] transition-colors hover:bg-navy sm:gap-3 sm:text-[15px]"
+          className="btn-agendar-cita group sticky top-0 z-50 flex items-center justify-center gap-2.5 border-b border-white/10 bg-brand px-4 py-2.5 text-sm text-white shadow-[0_6px_20px_-12px_rgba(0,0,0,0.5)] transition-colors hover:bg-navy sm:gap-3 sm:text-[15px]"
         >
           <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
             <span className="absolute inset-0 animate-ping rounded-full bg-teal opacity-75 max-md:hidden" />
@@ -128,7 +132,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 bg-white/10 px-3 py-2 text-[11px] min-[380px]:px-4 min-[380px]:py-2.5 min-[380px]:text-xs font-bold text-white backdrop-blur transition-colors hover:bg-teal hover:text-navy sm:px-6 sm:py-3 sm:text-sm"
+              className="btn-agendar-cita inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 bg-white/10 px-3 py-2 text-[11px] min-[380px]:px-4 min-[380px]:py-2.5 min-[380px]:text-xs font-bold text-white backdrop-blur transition-colors hover:bg-teal hover:text-navy sm:px-6 sm:py-3 sm:text-sm"
             >
               <WhatsAppIcon className="h-4 w-4" />
               {copy.headerCta}
@@ -207,9 +211,6 @@ export function LandingPage({ landing }: { landing: Landing }) {
               <Reveal>
                 <h2 className="font-display text-3xl leading-tight text-navy sm:text-[2.6rem]">{copy.differenceTitle}</h2>
               </Reveal>
-              <Reveal delay={0.1}>
-                <Cta className="mt-9 hidden lg:inline-flex">{copy.cta}</Cta>
-              </Reveal>
             </div>
             <div>
               <RevealGroup as="ul" className="space-y-3">
@@ -227,7 +228,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
                 ))}
               </RevealGroup>
               <Reveal delay={0.1}>
-                <Cta className="mt-9 w-full sm:w-auto lg:hidden">{copy.cta}</Cta>
+                <Cta className="mt-9 w-full sm:w-auto">{copy.cta}</Cta>
               </Reveal>
             </div>
           </div>
@@ -247,7 +248,16 @@ export function LandingPage({ landing }: { landing: Landing }) {
                   key={item.title}
                   className="group relative overflow-hidden rounded-3xl border border-slate-100 bg-white p-4 transition-all sm:p-6 duration-300 hover:-translate-y-1 hover:border-teal hover:shadow-[0_24px_50px_-28px_rgba(46,56,88,0.5)]"
                 >
-                  <span className="block h-1 w-10 rounded-full bg-teal transition-all duration-500 group-hover:w-16" aria-hidden="true" />
+                  <div className="relative h-14 w-14 overflow-hidden rounded-2xl bg-white ring-1 ring-slate-100 sm:h-16 sm:w-16">
+                    <Image
+                      src={item.image}
+                      alt=""
+                      fill
+                      sizes="64px"
+                      unoptimized={item.image.endsWith(".svg")}
+                      className="object-cover mix-blend-multiply"
+                    />
+                  </div>
                   <h3 className="mt-4 font-display text-lg text-navy sm:mt-5 sm:text-2xl">{item.title}</h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-muted sm:mt-2 sm:text-sm">{item.items.join(" ")}</p>
                 </RevealItem>
@@ -268,16 +278,13 @@ export function LandingPage({ landing }: { landing: Landing }) {
                 <h2 className="mt-4 font-display text-3xl leading-tight text-navy sm:text-[2.6rem]">{copy.whyTitle}</h2>
                 <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{copy.whyText}</p>
               </Reveal>
-              <Reveal delay={0.2}>
-                <Cta className="mt-9 hidden lg:inline-flex">{copy.cta}</Cta>
-              </Reveal>
             </div>
             <div>
               <Reveal delay={0.1} className="rounded-[2rem] border border-slate-100 bg-ice/60 p-6 sm:p-8">
                 <CheckList items={copy.whyPoints} />
               </Reveal>
               <Reveal delay={0.2}>
-                <Cta className="mt-9 w-full sm:w-auto lg:hidden">{copy.cta}</Cta>
+                <Cta className="mt-9 w-full sm:w-auto">{copy.cta}</Cta>
               </Reveal>
             </div>
           </div>
@@ -301,9 +308,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
                   <h3 className="mt-5 text-lg font-bold text-teal">{item.title}</h3>
                   <p className="mt-3 flex-1 leading-relaxed text-white/80">{item.quote}</p>
                   <div className="mt-6 flex items-center gap-3 border-t border-white/10 pt-5">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-teal font-display text-lg text-navy" aria-hidden="true">
-                      {item.name.charAt(0)}
-                    </span>
+                    <Image src={item.avatar} alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-full object-cover" />
                     <div>
                       <p className="font-bold">{item.name}</p>
                       <p className="text-sm text-white/60">{copy.testimonialRole}</p>
@@ -324,16 +329,13 @@ export function LandingPage({ landing }: { landing: Landing }) {
                 <h2 className="mt-4 font-display text-3xl leading-tight text-navy sm:text-[2.4rem]">{landing.contactTitle}</h2>
                 <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{copy.locationText}</p>
               </Reveal>
-              <Reveal delay={0.2}>
-                <Cta className="mt-9 hidden lg:inline-flex">{copy.cta}</Cta>
-              </Reveal>
             </div>
             <div>
               <Reveal delay={0.1} className="rounded-[2rem] border border-slate-100 bg-ice/60 p-6 sm:p-8">
                 <CheckList items={locationPointsFor(landing)} />
               </Reveal>
               <Reveal delay={0.2}>
-                <Cta className="mt-9 w-full sm:w-auto lg:hidden">{copy.cta}</Cta>
+                <Cta className="mt-9 w-full sm:w-auto">{copy.cta}</Cta>
               </Reveal>
             </div>
           </div>
