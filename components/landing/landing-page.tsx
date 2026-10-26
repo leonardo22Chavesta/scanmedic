@@ -163,7 +163,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
                 </div>
               </Reveal>
               <Reveal delay={0.08} className={HERO_STATIC_MOBILE}>
-                <h1 className="mt-6 font-display text-[2.15rem] leading-[1.1] sm:text-5xl lg:text-[3.3rem]">{landing.title}</h1>
+                <h1 className="mt-6 font-display text-[2.15rem] leading-[1.25] sm:text-5xl sm:leading-[1.1] lg:text-[3.3rem]">{landing.title}</h1>
               </Reveal>
               <Reveal delay={0.16} className={HERO_STATIC_MOBILE}>
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
@@ -369,8 +369,8 @@ export function LandingPage({ landing }: { landing: Landing }) {
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
             <div>
               <Reveal>
-                <p className="inline-flex items-center gap-2 rounded-full bg-slate-200/80 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-navy">
-                  <MapPin className="h-4 w-4 text-teal-deep" aria-hidden="true" />
+                <p className="inline-flex items-center gap-2 rounded-full bg-slate-600 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-md shadow-slate-600/30">
+                  <MapPin className="h-4 w-4 text-teal" aria-hidden="true" />
                   {copy.locationLabel}
                 </p>
                 <h2 className="mt-4 font-display text-3xl leading-tight text-navy sm:text-[2.4rem]">{landing.contactTitle}</h2>
