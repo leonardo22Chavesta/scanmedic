@@ -223,14 +223,12 @@ export function LandingPage({ landing }: { landing: Landing }) {
 
         {/* Así hacemos la diferencia */}
         <section className="py-16 sm:py-24">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
             <div>
               <Reveal>
                 <h2 className="font-display text-3xl leading-tight text-navy sm:text-[2.6rem]">{copy.differenceTitle}</h2>
               </Reveal>
-            </div>
-            <div>
-              <RevealGroup as="ul" className="space-y-3">
+              <RevealGroup as="ul" className="mt-8 space-y-3">
                 {copy.differencePoints.map((point, i) => (
                   <RevealItem
                     as="li"
@@ -246,16 +244,21 @@ export function LandingPage({ landing }: { landing: Landing }) {
                   </RevealItem>
                 ))}
               </RevealGroup>
-              <Reveal delay={0.1} className="relative mt-6 aspect-[3/2] overflow-hidden rounded-[1.6rem] shadow-[0_24px_50px_-28px_rgba(46,56,88,0.5)]">
+              <Reveal delay={0.1} className="hidden lg:block">
+                <Cta className="mt-9">{copy.cta}</Cta>
+              </Reveal>
+            </div>
+            <div>
+              <Reveal delay={0.1} className="relative aspect-[3/2] overflow-hidden rounded-[1.6rem] shadow-[0_24px_50px_-28px_rgba(46,56,88,0.5)] lg:aspect-[4/3]">
                 <Image
                   src="/images/landing/resonancia-siemens.webp"
                   alt="Tecnólogo colocando la antena de rodilla a una paciente en el resonador Siemens"
                   fill
-                  sizes="(min-width: 1024px) 55vw, 100vw"
+                  sizes="(min-width: 1024px) 50vw, 100vw"
                   className="object-cover"
                 />
               </Reveal>
-              <Reveal delay={0.1}>
+              <Reveal delay={0.1} className="lg:hidden">
                 <Cta className="mt-9 w-full sm:w-auto">{copy.cta}</Cta>
               </Reveal>
             </div>
@@ -299,19 +302,22 @@ export function LandingPage({ landing }: { landing: Landing }) {
 
         {/* Acreditaciones / ¿Por qué elegirnos? */}
         <section className="py-16 sm:py-24">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20">
+          <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
             <div>
               <Reveal>
                 <Eyebrow>{copy.accreditationsLabel}</Eyebrow>
                 <h2 className="mt-4 font-display text-3xl leading-tight text-navy sm:text-[2.6rem]">{copy.whyTitle}</h2>
                 <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{copy.whyText}</p>
               </Reveal>
-            </div>
-            <div>
-              <Reveal delay={0.1} className="rounded-[2rem] border border-slate-100 bg-ice/60 p-6 sm:p-8">
+              <Reveal delay={0.1} className="mt-8 rounded-[2rem] border border-slate-100 bg-ice/60 p-6 sm:p-8">
                 <CheckList items={copy.whyPoints} />
               </Reveal>
-              <Reveal delay={0.15} className="relative mt-6 aspect-[4/3] overflow-hidden rounded-[1.6rem] shadow-[0_24px_50px_-28px_rgba(46,56,88,0.5)]">
+              <Reveal delay={0.2} className="hidden lg:block">
+                <Cta className="mt-9">{copy.cta}</Cta>
+              </Reveal>
+            </div>
+            <div>
+              <Reveal delay={0.15} className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] shadow-[0_24px_50px_-28px_rgba(46,56,88,0.5)]">
                 <Image
                   src="/images/fotos/scan-medic-16.webp"
                   alt="Tecnóloga preparando a una paciente con la antena de tórax"
@@ -327,7 +333,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
                   </div>
                 ))}
               </Reveal>
-              <Reveal delay={0.2}>
+              <Reveal delay={0.2} className="lg:hidden">
                 <Cta className="mt-9 w-full sm:w-auto">{copy.cta}</Cta>
               </Reveal>
             </div>
@@ -366,7 +372,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
 
         {/* Ubicación */}
         <section className="py-16 sm:py-24">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
+          <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
             <div>
               <Reveal>
                 <p className="inline-flex items-center gap-2 rounded-full bg-slate-600 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-md shadow-slate-600/30">
@@ -378,21 +384,24 @@ export function LandingPage({ landing }: { landing: Landing }) {
                   <Rich text={copy.locationText} boldClassName="text-navy" />
                 </p>
               </Reveal>
-            </div>
-            <div>
-              <Reveal delay={0.1} className="rounded-[2rem] border border-slate-100 bg-ice/60 p-6 sm:p-8">
+              <Reveal delay={0.1} className="mt-8 rounded-[2rem] border border-slate-100 bg-ice/60 p-6 sm:p-8">
                 <CheckList items={locationPointsFor(landing)} />
               </Reveal>
-              <Reveal delay={0.15} className="relative mt-6 aspect-[2.3/1] overflow-hidden rounded-[1.6rem] shadow-[0_24px_50px_-28px_rgba(46,56,88,0.5)]">
+              <Reveal delay={0.2} className="hidden lg:block">
+                <Cta className="mt-9">{copy.cta}</Cta>
+              </Reveal>
+            </div>
+            <div>
+              <Reveal delay={0.15} className="relative aspect-[2.3/1] overflow-hidden rounded-[1.6rem] shadow-[0_24px_50px_-28px_rgba(46,56,88,0.5)] lg:aspect-[4/3]">
                 <Image
                   src="/images/landing/contacto.webp"
                   alt="Fachada de la sede de Scan Medic en Santiago de Surco"
                   fill
-                  sizes="(min-width: 1024px) 45vw, 100vw"
-                  className="object-cover"
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover object-[30%_center]"
                 />
               </Reveal>
-              <Reveal delay={0.2}>
+              <Reveal delay={0.2} className="lg:hidden">
                 <Cta className="mt-9 w-full sm:w-auto">{copy.cta}</Cta>
               </Reveal>
             </div>
