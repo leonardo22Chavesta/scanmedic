@@ -56,6 +56,19 @@ function Stars({ className }: { className?: string }) {
   );
 }
 
+/** Pinta en negrita los fragmentos del texto marcados con **asteriscos**. */
+function Rich({ text, boldClassName }: { text: string; boldClassName?: string }) {
+  return text.split(/\*\*(.+?)\*\*/).map((part, i) =>
+    i % 2 === 1 ? (
+      <strong key={i} className={cn("font-bold", boldClassName)}>
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
+  );
+}
+
 function CheckList({ items, tone = "light", className }: { items: string[]; tone?: "light" | "dark"; className?: string }) {
   return (
     <ul className={cn("space-y-3.5", className)}>
@@ -69,7 +82,9 @@ function CheckList({ items, tone = "light", className }: { items: string[]; tone
           >
             <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
           </span>
-          <span className={cn("leading-relaxed", tone === "dark" ? "text-white/90" : "text-ink")}>{item}</span>
+          <span className={cn("leading-relaxed", tone === "dark" ? "text-white/90" : "text-ink")}>
+            <Rich text={item} boldClassName={tone === "dark" ? "text-white" : "text-navy"} />
+          </span>
         </li>
       ))}
     </ul>
@@ -151,7 +166,9 @@ export function LandingPage({ landing }: { landing: Landing }) {
                 <h1 className="mt-6 font-display text-[2.15rem] leading-[1.1] sm:text-5xl lg:text-[3.3rem]">{landing.title}</h1>
               </Reveal>
               <Reveal delay={0.16} className={HERO_STATIC_MOBILE}>
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">{copy.heroText}</p>
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+                  <Rich text={copy.heroText} boldClassName="text-white" />
+                </p>
               </Reveal>
               <Reveal delay={0.24} className={HERO_STATIC_MOBILE}>
                 <CheckList items={copy.heroPoints} tone="dark" className="mt-7 sm:text-lg" />
@@ -223,10 +240,21 @@ export function LandingPage({ landing }: { landing: Landing }) {
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand font-display text-sm text-white">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="pt-1.5 leading-relaxed text-ink">{point}</span>
+                    <span className="pt-1.5 leading-relaxed text-ink">
+                      <Rich text={point} boldClassName="text-navy" />
+                    </span>
                   </RevealItem>
                 ))}
               </RevealGroup>
+              <Reveal delay={0.1} className="relative mt-6 aspect-[3/2] overflow-hidden rounded-[1.6rem] shadow-[0_24px_50px_-28px_rgba(46,56,88,0.5)]">
+                <Image
+                  src="/images/landing/resonancia-siemens.jpg"
+                  alt="Tecnólogo colocando la antena de rodilla a una paciente en el resonador Siemens"
+                  fill
+                  sizes="(min-width: 1024px) 55vw, 100vw"
+                  className="object-cover"
+                />
+              </Reveal>
               <Reveal delay={0.1}>
                 <Cta className="mt-9 w-full sm:w-auto">{copy.cta}</Cta>
               </Reveal>
@@ -283,6 +311,22 @@ export function LandingPage({ landing }: { landing: Landing }) {
               <Reveal delay={0.1} className="rounded-[2rem] border border-slate-100 bg-ice/60 p-6 sm:p-8">
                 <CheckList items={copy.whyPoints} />
               </Reveal>
+              <Reveal delay={0.15} className="relative mt-6 aspect-[4/3] overflow-hidden rounded-[1.6rem] shadow-[0_24px_50px_-28px_rgba(46,56,88,0.5)]">
+                <Image
+                  src="/images/fotos/scan-medic-16.jpg"
+                  alt="Tecnóloga preparando a una paciente con la antena de tórax"
+                  fill
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  className="object-cover object-[center_55%]"
+                />
+              </Reveal>
+              <Reveal delay={0.2} className="mt-6 grid grid-cols-2 gap-3">
+                {copy.accreditationLogos.map((logo) => (
+                  <div key={logo.src} className="relative h-20 rounded-2xl border border-slate-100 bg-white sm:h-24">
+                    <Image src={logo.src} alt={logo.name} fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-contain p-3" />
+                  </div>
+                ))}
+              </Reveal>
               <Reveal delay={0.2}>
                 <Cta className="mt-9 w-full sm:w-auto">{copy.cta}</Cta>
               </Reveal>
@@ -334,6 +378,15 @@ export function LandingPage({ landing }: { landing: Landing }) {
               <Reveal delay={0.1} className="rounded-[2rem] border border-slate-100 bg-ice/60 p-6 sm:p-8">
                 <CheckList items={locationPointsFor(landing)} />
               </Reveal>
+              <Reveal delay={0.15} className="relative mt-6 aspect-[2.3/1] overflow-hidden rounded-[1.6rem] shadow-[0_24px_50px_-28px_rgba(46,56,88,0.5)]">
+                <Image
+                  src="/images/landing/contacto.jpg"
+                  alt="Fachada de la sede de Scan Medic en Santiago de Surco"
+                  fill
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  className="object-cover"
+                />
+              </Reveal>
               <Reveal delay={0.2}>
                 <Cta className="mt-9 w-full sm:w-auto">{copy.cta}</Cta>
               </Reveal>
@@ -353,14 +406,14 @@ export function LandingPage({ landing }: { landing: Landing }) {
                   <li
                     key={`${partner.src}-${i}`}
                     aria-hidden={i >= partners.length}
-                    className="relative mx-4 h-24 w-48 shrink-0 rounded-2xl bg-white sm:mx-6"
+                    className="relative mx-3 h-32 w-60 shrink-0 rounded-2xl bg-white sm:mx-5 sm:h-36 sm:w-72"
                   >
                     <Image
                       src={partner.src}
                       alt={i >= partners.length ? "" : partner.name}
                       fill
-                      sizes="192px"
-                      className="object-contain p-4"
+                      sizes="288px"
+                      className="object-contain p-2"
                     />
                   </li>
                 ))}
