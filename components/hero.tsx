@@ -30,7 +30,7 @@ export function Hero() {
         transition={{ duration: 2.6, ease: EASE }}
       >
         <Image
-          src="/images/fotos/scan-medic-104.jpg"
+          src="/images/fotos/scan-medic-104.webp"
           alt="Resonador Siemens MAGNETOM Aera de Scan Medic"
           fill
           priority

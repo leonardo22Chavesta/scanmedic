@@ -5,6 +5,7 @@ import { Button } from "@/components/button";
 import { useBooking } from "@/components/booking-provider";
 import { Logo } from "@/components/logo";
 import { contact, navLinks } from "@/lib/content";
+import { WHATSAPP_MESSAGE } from "@/lib/landings";
 
 export function Footer() {
   const { openBooking } = useBooking();
@@ -22,7 +23,7 @@ export function Footer() {
               Reservar cita
             </Button>
             <a
-              href={`https://wa.me/${contact.whatsapp}`}
+              href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center justify-center rounded-full border border-white/30 px-6 py-3 text-sm font-semibold transition-colors hover:bg-white/10"

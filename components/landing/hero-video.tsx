@@ -76,7 +76,7 @@ export function HeroVideo({ src, poster, title }: HeroVideoProps) {
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={src}
-          alt=""
+          alt="Resonancia magnética en Scan Medic"
           className="absolute inset-0 h-full w-full cursor-pointer object-cover"
           onClick={() => ref.current?.play().then(() => setBlocked(false)).catch(() => {})}
           onError={() => setBlocked(false)}

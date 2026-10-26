@@ -24,7 +24,7 @@ export const zones: Zone[] = [
     label: "Cabeza y Cuello",
     short: "Cabeza",
     description: "Encéfalo, oídos, órbitas, hipófisis y cuello con antena dedicada de cabeza.",
-    image: "/images/cabeza.png",
+    image: "/images/cabeza.webp",
     studies: [
       "Encéfalo",
       "Fosa Posterior",
@@ -64,7 +64,7 @@ export const zones: Zone[] = [
     label: "Columna",
     short: "Columna",
     description: "Columna completa o por segmentos, plexos y vista panorámica en un solo estudio.",
-    image: "/images/espalda.png",
+    image: "/images/espalda.webp",
     studies: [
       "Columna Total",
       "Columna cervical",
@@ -210,25 +210,25 @@ export const technology = [
 
 export const gallery = [
   {
-    src: "/images/fotos/scan-medic-82.jpg",
+    src: "/images/fotos/scan-medic-82.webp",
     alt: "Sala de resonancia con cielo iluminado y resonador Siemens MAGNETOM Aera",
     span: "col-span-2 row-span-2",
     position: "object-center",
   },
-  { src: "/images/fotos/scan-medic-124.jpg", alt: "Tecnóloga colocando la antena de muñeca a una paciente", span: "", position: "object-[30%_center]" },
-  { src: "/images/fotos/scan-medic-16.jpg", alt: "Tecnóloga preparando a una paciente con la antena de tórax", span: "", position: "object-[center_55%]" },
-  { src: "/images/fotos/scan-medic-58.jpg", alt: "Tecnóloga junto a una paciente en el resonador", span: "", position: "object-[70%_center]" },
-  { src: "/images/fotos/scan-medic-81.jpg", alt: "Paciente con antena de cabeza ingresando al resonador", span: "", position: "object-[45%_70%]" },
+  { src: "/images/fotos/scan-medic-124.webp", alt: "Tecnóloga colocando la antena de muñeca a una paciente", span: "", position: "object-[30%_center]" },
+  { src: "/images/fotos/scan-medic-16.webp", alt: "Tecnóloga preparando a una paciente con la antena de tórax", span: "", position: "object-[center_55%]" },
+  { src: "/images/fotos/scan-medic-58.webp", alt: "Tecnóloga junto a una paciente en el resonador", span: "", position: "object-[70%_center]" },
+  { src: "/images/fotos/scan-medic-81.webp", alt: "Paciente con antena de cabeza ingresando al resonador", span: "", position: "object-[45%_70%]" },
 ];
 
 export const partners = [
-  { src: "/images/marcas/mapfre.png", name: "Mapfre" },
-  { src: "/images/marcas/sanitas.png", name: "Sanitas" },
-  { src: "/images/marcas/log-lapositiva290.jpg", name: "La Positiva" },
-  { src: "/images/marcas/safap.jpg", name: "Safap" },
-  { src: "/images/marcas/logo-tudoc-color.jpg", name: "TuDoc" },
-  { src: "/images/marcas/alvarez.jpg", name: "Clínica Álvarez" },
-  { src: "/images/marcas/mariadelsocorro.jpg", name: "María del Socorro" },
+  { src: "/images/marcas/mapfre.webp", name: "Mapfre" },
+  { src: "/images/marcas/sanitas.webp", name: "Sanitas" },
+  { src: "/images/marcas/log-lapositiva290.webp", name: "La Positiva" },
+  { src: "/images/marcas/safap.webp", name: "Safap" },
+  { src: "/images/marcas/logo-tudoc-color.webp", name: "TuDoc" },
+  { src: "/images/marcas/alvarez.webp", name: "Clínica Álvarez" },
+  { src: "/images/marcas/mariadelsocorro.webp", name: "María del Socorro" },
 ];
 
 export const faqs = [

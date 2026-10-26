@@ -1,7 +1,9 @@
 // Textos copiados tal cual de las landings de venta en scanmedic.com.pe/resonancia/<slug>/.
 // Solo cambian el título, la franja de precio, el título de contacto, la promo y una pregunta frecuente.
 
-export const WHATSAPP_URL = "https://wa.me/51932951986";
+// Mensaje predeterminado con el que se abre el chat de WhatsApp.
+export const WHATSAPP_MESSAGE = "Hola, quiero consultar los servicios de resonancia magnética";
+export const WHATSAPP_URL = `https://wa.me/51932951986?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 export const PHONE_URL = "tel:+51932951986";
 
 // Videos de la portada: cada landing usa uno de estos dos.
@@ -119,10 +121,10 @@ export const landingCopy = {
   specialtiesTitle: "Resonancias para cada especialidad médica",
   specialtiesText: "Nuestro equipo médico está listo para atenderte. Tecnología avanzada, sin dolor.",
   specialties: [
-    { title: "RM Cerebral", image: "/images/cabeza.png", items: ["Angioresonancia,", "Espectroscopia,", "Hipofisis,", "entre otros"] },
-    { title: "RM Columna", image: "/images/espalda.png", items: ["Cervical,", "Dorsal,", "Lumbar,", "Panorámica", "entre otros"] },
-    { title: "RM Abdominal", image: "/images/zonas/abdomen.svg", items: ["Colangioresonancia,", "Uroresonancia,", "entre otros"] },
-    { title: "Otros:", image: "/images/zonas/especiales.svg", items: ["Muñecas,", "Rodillas,", "Mama,", "Prostata,", "Corazon, entre otros"] },
+    { title: "RM Cerebral", alt: "Resonancia magnética cerebral", image: "/images/cabeza.webp", items: ["Angioresonancia,", "Espectroscopia,", "Hipofisis,", "entre otros"] },
+    { title: "RM Columna", alt: "Resonancia magnética de columna", image: "/images/espalda.webp", items: ["Cervical,", "Dorsal,", "Lumbar,", "Panorámica", "entre otros"] },
+    { title: "RM Abdominal", alt: "Resonancia magnética abdominal", image: "/images/zonas/abdomen.svg", items: ["Colangioresonancia,", "Uroresonancia,", "entre otros"] },
+    { title: "Otros:", alt: "Otras resonancias magnéticas", image: "/images/zonas/especiales.svg", items: ["Muñecas,", "Rodillas,", "Mama,", "Prostata,", "Corazon, entre otros"] },
   ],
   accreditationsLabel: "Acreditaciones",
   whyTitle: "¿Por que elegirnos?",
@@ -144,24 +146,24 @@ export const landingCopy = {
       title: "Cuidaron a mi mamá",
       quote: "“El personal fue atento y humano. Mi mamá se sintió cómoda y acompañada durante todo el procedimiento. Un servicio de gran calidad.”",
       name: "Dora Díaz",
-      avatar: "/images/testimonios/dora-diaz.png",
+      avatar: "/images/testimonios/dora-diaz.webp",
     },
     {
       title: "Servicio rápido y de calidad",
       quote: "“Todo el proceso fue ágil y cómodo, con un personal amable y profesional. Excelente atención, realmente A1. ¡Muy recomendado!”",
       name: "Christian Carlos",
-      avatar: "/images/testimonios/christian-carlos.png",
+      avatar: "/images/testimonios/christian-carlos.webp",
     },
     {
       title: "Precios accesibles",
       quote: "“Me explicaron cada paso con claridad. Atención excelente, equipos modernos y precios accesibles. Lo recomiendo con total confianza.”",
       name: "Milagritos Stephany",
-      avatar: "/images/testimonios/milagritos-stephany.png",
+      avatar: "/images/testimonios/milagritos-stephany.webp",
     },
   ],
   testimonialRole: "Paciente",
   locationLabel: "Ubicados en Santiago de Surco",
-  locationText: "Olvídate de las largas esperas, imágenes borrosas o resultados demorados. Nosotros te brindamos:",
+  locationText: "**Olvídate de las largas esperas**, imágenes borrosas o resultados demorados. Nosotros te brindamos:",
   locationPoints: [
     "**Atención inmediata**, incluso el mismo día",
     "**Cero riesgos** , resonancia sin radiación",

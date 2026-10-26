@@ -29,7 +29,7 @@ export function WhyChooseUs() {
 
           <Reveal from="scale" className="relative min-h-[360px] overflow-hidden rounded-xl">
             <Image
-              src="/images/cabeza-1.jpg"
+              src="/images/cabeza-1.webp"
               alt="Antenas dedicadas del resonador Siemens para cabeza y rodilla"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"

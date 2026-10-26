@@ -23,7 +23,7 @@ export function About() {
         <RevealGroup className="grid grid-cols-5 grid-rows-[auto_auto] gap-4" stagger={0.15}>
           <RevealItem from="scale" className="relative col-span-5 aspect-[16/10] overflow-hidden rounded-xl">
             <Image
-              src="/images/nosotros-2.jpg"
+              src="/images/nosotros-2.webp"
               alt="Equipo médico de Scan Medic frente a la sede"
               fill
               sizes="(min-width: 1024px) 45vw, 100vw"
@@ -31,7 +31,7 @@ export function About() {
             />
           </RevealItem>
           <RevealItem from="left" className="relative col-span-3 aspect-[4/3] overflow-hidden rounded-xl">
-            <Image src="/images/bienvenido.jpg" alt="Recepción de Scan Medic" fill sizes="(min-width: 1024px) 27vw, 60vw" className="object-cover" />
+            <Image src="/images/bienvenido.webp" alt="Recepción de Scan Medic" fill sizes="(min-width: 1024px) 27vw, 60vw" className="object-cover" />
           </RevealItem>
           <RevealItem from="right" className="col-span-2 flex flex-col justify-center rounded-xl bg-brand p-6 text-white">
             <p className="font-display text-4xl">+15</p>

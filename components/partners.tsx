@@ -21,7 +21,7 @@ export function Partners() {
               >
                 <Image
                   src={partner.src}
-                  alt={i >= partners.length ? "" : partner.name}
+                  alt={partner.name}
                   fill
                   sizes="224px"
                   className="object-contain opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0"

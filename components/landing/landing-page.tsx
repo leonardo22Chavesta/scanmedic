@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { preconnect, preload } from "react-dom";
-import { ArrowRight, Check, Phone, Star } from "lucide-react";
+import { ArrowRight, Check, MapPin, Phone, Star } from "lucide-react";
 import { EcgLine } from "@/components/ecg-line";
 import { Logo } from "@/components/logo";
 import { Reveal, RevealGroup, RevealItem } from "@/components/reveal";
@@ -248,7 +248,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
               </RevealGroup>
               <Reveal delay={0.1} className="relative mt-6 aspect-[3/2] overflow-hidden rounded-[1.6rem] shadow-[0_24px_50px_-28px_rgba(46,56,88,0.5)]">
                 <Image
-                  src="/images/landing/resonancia-siemens.jpg"
+                  src="/images/landing/resonancia-siemens.webp"
                   alt="Tecnólogo colocando la antena de rodilla a una paciente en el resonador Siemens"
                   fill
                   sizes="(min-width: 1024px) 55vw, 100vw"
@@ -279,7 +279,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
                   <div className="relative h-14 w-14 overflow-hidden rounded-2xl bg-white ring-1 ring-slate-100 sm:h-16 sm:w-16">
                     <Image
                       src={item.image}
-                      alt=""
+                      alt={item.alt}
                       fill
                       sizes="64px"
                       unoptimized={item.image.endsWith(".svg")}
@@ -313,7 +313,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
               </Reveal>
               <Reveal delay={0.15} className="relative mt-6 aspect-[4/3] overflow-hidden rounded-[1.6rem] shadow-[0_24px_50px_-28px_rgba(46,56,88,0.5)]">
                 <Image
-                  src="/images/fotos/scan-medic-16.jpg"
+                  src="/images/fotos/scan-medic-16.webp"
                   alt="Tecnóloga preparando a una paciente con la antena de tórax"
                   fill
                   sizes="(min-width: 1024px) 45vw, 100vw"
@@ -352,7 +352,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
                   <h3 className="mt-5 text-lg font-bold text-teal">{item.title}</h3>
                   <p className="mt-3 flex-1 leading-relaxed text-white/80">{item.quote}</p>
                   <div className="mt-6 flex items-center gap-3 border-t border-white/10 pt-5">
-                    <Image src={item.avatar} alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-full object-cover" />
+                    <Image src={item.avatar} alt={`Cliente ${item.name}`}width={48} height={48} className="h-12 w-12 shrink-0 rounded-full object-cover" />
                     <div>
                       <p className="font-bold">{item.name}</p>
                       <p className="text-sm text-white/60">{copy.testimonialRole}</p>
@@ -369,9 +369,14 @@ export function LandingPage({ landing }: { landing: Landing }) {
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
             <div>
               <Reveal>
-                <Eyebrow>{copy.locationLabel}</Eyebrow>
+                <p className="inline-flex items-center gap-2 rounded-full bg-slate-200/80 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-navy">
+                  <MapPin className="h-4 w-4 text-teal-deep" aria-hidden="true" />
+                  {copy.locationLabel}
+                </p>
                 <h2 className="mt-4 font-display text-3xl leading-tight text-navy sm:text-[2.4rem]">{landing.contactTitle}</h2>
-                <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{copy.locationText}</p>
+                <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
+                  <Rich text={copy.locationText} boldClassName="text-navy" />
+                </p>
               </Reveal>
             </div>
             <div>
@@ -380,7 +385,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
               </Reveal>
               <Reveal delay={0.15} className="relative mt-6 aspect-[2.3/1] overflow-hidden rounded-[1.6rem] shadow-[0_24px_50px_-28px_rgba(46,56,88,0.5)]">
                 <Image
-                  src="/images/landing/contacto.jpg"
+                  src="/images/landing/contacto.webp"
                   alt="Fachada de la sede de Scan Medic en Santiago de Surco"
                   fill
                   sizes="(min-width: 1024px) 45vw, 100vw"
@@ -410,7 +415,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
                   >
                     <Image
                       src={partner.src}
-                      alt={i >= partners.length ? "" : partner.name}
+                      alt={partner.name}
                       fill
                       sizes="288px"
                       className="object-contain p-2"

@@ -101,7 +101,7 @@ export function Exams() {
                     <div className="relative h-16 w-16 shrink-0 sm:h-20 sm:w-20 overflow-hidden rounded-2xl bg-teal/25">
                       <Image
                         src={zone.image}
-                        alt=""
+                        alt={`Resonancia magnética de ${zone.label.toLowerCase()}`}
                         fill
                         sizes="80px"
                         unoptimized={zone.image.endsWith(".svg")}

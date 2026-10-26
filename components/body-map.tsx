@@ -74,7 +74,7 @@ export function BodyMap({ active, onSelect, onHover }: BodyMapProps) {
 
   return (
     <svg viewBox="0 0 554.67 1234" className="h-full w-auto max-w-full select-none" role="group" aria-label="Mapa del cuerpo">
-      <image href="/images/cuerpo-examen.png" x="0" y="0" width="554.67" height="1234" />
+      <image href="/images/cuerpo-examen.webp" x="0" y="0" width="554.67" height="1234" />
       {SHAPES.map((shape, index) =>
         shape.zone === "columna" ? (
           <path key={index} d={shape.d} className="zone pointer-events-none" data-active={lit.includes("columna")} aria-hidden="true" />
