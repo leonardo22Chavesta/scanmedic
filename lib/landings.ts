@@ -102,6 +102,7 @@ export const landingCopy = {
   cta: "Deseo agendar mi cita",
   heroText: "**Agenda en menos de 5 minutos** y obtén imágenes claras y precisas para tu médico.",
   heroPoints: ["**Sin esperas largas** , atención inmediata", "**Cero riesgos** , resonancia sin radiación", "Precios y **tarifas accesibles**"],
+  heroExpress: "**¿Urgente?** Informe en 3 horas por **S/45 más**.",
   heroProof: "Más de 50,000 estudios hechos",
   counters: [
     { label: "Pacientes", from: 45000, to: 50000, prefix: "+", suffix: "", decimals: 0 },
@@ -118,6 +119,12 @@ export const landingCopy = {
     "Respondemos todas tus dudas.",
     "**Si tienes claustrofobia**, contamos con un resonador más amplio para tu comodidad.",
   ],
+  express: {
+    question: "¿Lo necesitas hoy?",
+    title: "Informe Express en 3 horas",
+    price: "**+S/45** · Lunes a viernes",
+    note: "Todos los exámenes, excepto corazón",
+  },
   specialtiesTitle: "Resonancias para cada especialidad médica",
   specialtiesText: "Nuestro equipo médico está listo para atenderte. Tecnología avanzada, sin dolor.",
   specialties: [
@@ -162,7 +169,7 @@ export const landingCopy = {
     },
   ],
   testimonialRole: "Paciente",
-  locationLabel: "Ubicados en Santiago de Surco",
+  locationLabel: "Resonancia mágnetica en surco",
   locationText: "**Olvídate de las largas esperas**, imágenes borrosas o resultados demorados. Nosotros te brindamos:",
   locationPoints: [
     "**Atención inmediata**, incluso el mismo día",
@@ -187,8 +194,7 @@ export const landingCopy = {
     },
     {
       question: "¿Cuánto tiempo tendré que esperar por los resultados?",
-      answer:
-        "Las imágenes digitales se entregan de inmediato y el informe médico al día siguiente, siempre antes de las 6 p. m. En caso de emergencia, podemos entregarlo el mismo día.",
+      answer: "24 horas sin costo adicional, o 3 horas con el Informe Express (S/45, lunes a viernes).",
     },
     {
       question: "PRICE_QUESTION",

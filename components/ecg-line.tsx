@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 
 const BEAT = 240;
@@ -41,21 +39,21 @@ export function EcgLine({ beats = 6, delay = 0, className }: EcgLineProps) {
       viewBox={`0 0 ${beats * BEAT} ${HEIGHT}`}
       preserveAspectRatio="none"
       className={cn("block w-full overflow-visible", className)}
+      style={{ "--ecg-delay": `${delay}s` } as CSSProperties}
       aria-hidden="true"
     >
-      <motion.path
+      <path
         d={d}
+        pathLength={1}
         fill="none"
         stroke="currentColor"
         strokeOpacity={0.35}
         strokeWidth={1.5}
         strokeLinejoin="round"
         vectorEffect="non-scaling-stroke"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 1.6, delay, ease: [0.65, 0, 0.35, 1] }}
+        className="ecg-draw"
       />
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, delay: delay + 1.4 }}>
+      <g className="ecg-glow">
         <path
           d={d}
           pathLength={1}
@@ -66,7 +64,7 @@ export function EcgLine({ beats = 6, delay = 0, className }: EcgLineProps) {
           strokeLinejoin="round"
           className="ecg-pulse"
         />
-      </motion.g>
+      </g>
     </svg>
   );
 }

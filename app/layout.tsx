@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Prata, Quicksand } from "next/font/google";
-import { BookingModal } from "@/components/booking-modal";
 import { BookingProvider } from "@/components/booking-provider";
+import { REVEAL_SCRIPT } from "@/components/reveal";
 import "./globals.css";
 
 const quicksand = Quicksand({
@@ -31,8 +31,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${quicksand.variable} ${prata.variable}`}>
+    <html lang="es" className={`${quicksand.variable} ${prata.variable}`} suppressHydrationWarning>
       <head>
+        {/* Animaciones de entrada: se activan antes de que cargue React (components/reveal.tsx) */}
+        <script dangerouslySetInnerHTML={{ __html: REVEAL_SCRIPT }} />
         {/* Google Tag Manager */}
         <script
           dangerouslySetInnerHTML={{
@@ -64,7 +66,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </a>
         <BookingProvider>
           {children}
-          <BookingModal />
         </BookingProvider>
       </body>
     </html>

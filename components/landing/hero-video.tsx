@@ -18,10 +18,23 @@ type HeroVideoProps = {
 export function HeroVideo({ src, poster, title }: HeroVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const [blocked, setBlocked] = useState(false);
+  const [videoSrc, setVideoSrc] = useState<string>();
+
+  // El video (~3 MB) se pide recién cuando la página terminó de cargar; mientras tanto se ve el póster.
+  // En celulares se pide a Cloudinary una versión más angosta, que pesa bastante menos.
+  useEffect(() => {
+    const start = () => setVideoSrc(window.matchMedia("(max-width: 767px)").matches ? src.replace("w_960", "w_640") : src);
+    if (document.readyState === "complete") {
+      start();
+      return;
+    }
+    window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
+  }, [src]);
 
   useEffect(() => {
     const video = ref.current;
-    if (!video) return;
+    if (!video || !videoSrc) return;
 
     video.muted = true;
     video.defaultMuted = true;
@@ -54,13 +67,13 @@ export function HeroVideo({ src, poster, title }: HeroVideoProps) {
       video.removeEventListener("canplay", play);
       remove();
     };
-  }, []);
+  }, [videoSrc]);
 
   return (
     <div className="relative h-full w-full">
       <video
         ref={ref}
-        src={src}
+        src={videoSrc}
         poster={poster}
         title={title}
         className="h-full w-full object-cover"
@@ -72,10 +85,10 @@ export function HeroVideo({ src, poster, title }: HeroVideoProps) {
         loop
         preload="auto"
       />
-      {blocked ? (
+      {blocked && videoSrc ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={src}
+          src={videoSrc}
           alt="Resonancia magnética en Scan Medic"
           className="absolute inset-0 h-full w-full cursor-pointer object-cover"
           onClick={() => ref.current?.play().then(() => setBlocked(false)).catch(() => {})}

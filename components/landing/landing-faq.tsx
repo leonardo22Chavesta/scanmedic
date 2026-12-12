@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { RevealGroup, RevealItem } from "@/components/reveal";
 import { cn } from "@/lib/cn";
@@ -43,19 +42,11 @@ export function LandingFaq({ items }: LandingFaqProps) {
                 </span>
               </button>
             </h2>
-            <AnimatePresence initial={false}>
-              {isOpen ? (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden"
-                >
-                  <p className="px-5 pb-6 text-[15px] leading-relaxed text-muted sm:px-7">{item.answer}</p>
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
+            <div className="accordion-panel" data-open={isOpen} inert={!isOpen}>
+              <div>
+                <p className="px-5 pb-6 text-[15px] leading-relaxed text-muted sm:px-7">{item.answer}</p>
+              </div>
+            </div>
           </RevealItem>
         );
       })}

@@ -1,4 +1,5 @@
 import { About } from "@/components/about";
+import { BookingModal } from "@/components/booking-modal";
 import { Exams } from "@/components/exams";
 import { Faq } from "@/components/faq";
 import { Footer } from "@/components/footer";
@@ -22,6 +23,7 @@ export default function HomePage() {
         <Faq />
       </main>
       <Footer />
+      <BookingModal />
     </>
   );
 }

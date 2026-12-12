@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { preconnect, preload } from "react-dom";
-import { ArrowRight, Check, MapPin, Phone, Star } from "lucide-react";
+import { ArrowRight, Check, MapPin, Phone, Star, Zap } from "lucide-react";
 import { EcgLine } from "@/components/ecg-line";
 import { Logo } from "@/components/logo";
 import { Reveal, RevealGroup, RevealItem } from "@/components/reveal";
@@ -71,7 +71,7 @@ function Rich({ text, boldClassName }: { text: string; boldClassName?: string })
 
 function CheckList({ items, tone = "light", className }: { items: string[]; tone?: "light" | "dark"; className?: string }) {
   return (
-    <ul className={cn("space-y-3.5", className)}>
+    <ul className={cn("space-y-2", className)}>
       {items.map((item) => (
         <li key={item} className="flex items-start gap-3">
           <span
@@ -137,46 +137,55 @@ export function LandingPage({ landing }: { landing: Landing }) {
         {/* Portada con barra superior transparente */}
         <section className="relative isolate overflow-hidden bg-navy text-white">
           <div className="absolute inset-0 -z-10 bg-gradient-to-br from-navy via-navy/90 to-brand/80" aria-hidden="true" />
-          <div className="absolute -right-32 top-1/4 -z-10 h-96 w-96 rounded-full bg-teal/20 blur-3xl" aria-hidden="true" />
+          <div className="absolute -right-32 top-1/4 -z-10 h-96 w-96 rounded-full bg-teal/20 blur-3xl max-md:hidden" aria-hidden="true" />
 
-          <header className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 pt-5 sm:px-6 sm:pt-7">
+          <header className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 pt-4 sm:px-6 sm:pt-7">
             <span className="[&_svg]:h-7 [&_svg]:w-7 [&>span]:gap-2 [&_span_span]:text-lg sm:[&_svg]:h-9 sm:[&_svg]:w-9 sm:[&_span_span]:text-xl">
               <Logo light />
             </span>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-agendar-cita inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 bg-white/10 px-3 py-2 text-[11px] min-[380px]:px-4 min-[380px]:py-2.5 min-[380px]:text-xs font-bold text-white backdrop-blur transition-colors hover:bg-teal hover:text-navy sm:px-6 sm:py-3 sm:text-sm"
-            >
-              <WhatsAppIcon className="h-4 w-4" />
-              {copy.headerCta}
-            </a>
+            <div className="hidden md:block">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-agendar-cita inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 bg-white/10 px-3 py-2 text-[11px] min-[380px]:px-4 min-[380px]:py-2.5 min-[380px]:text-xs font-bold text-white backdrop-blur transition-colors hover:bg-teal hover:text-navy sm:px-6 sm:py-3 sm:text-sm"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                {copy.headerCta}
+              </a>
+            
+            </div>
           </header>
 
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-32 pt-12 sm:px-6 sm:pb-40 sm:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:pb-44 lg:pt-20">
+          <div className="mx-auto grid max-w-7xl items-center px-4 pb-32 pt-4 sm:px-6 sm:pb-40 sm:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:pb-44 lg:pt-20">
             <div>
               <Reveal className={HERO_STATIC_MOBILE}>
-                <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/10 py-1.5 pl-2 pr-4 backdrop-blur">
+                <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/10 py-1 pl-2 pr-4 backdrop-blur">
                   <Stars />
                   <span className="text-xs font-semibold text-white/90 sm:text-sm">{copy.heroProof}</span>
                 </div>
               </Reveal>
               <Reveal delay={0.08} className={HERO_STATIC_MOBILE}>
-                <h1 className="mt-6 font-display text-[2.15rem] leading-[1.25] sm:text-5xl sm:leading-[1.1] lg:text-[3.3rem]">{landing.title}</h1>
+                <h1 className="mt-4 font-display text-[2rem] leading-[1.25] sm:text-5xl sm:leading-[1.1] lg:text-[3.3rem]">{landing.title}</h1>
               </Reveal>
               <Reveal delay={0.16} className={HERO_STATIC_MOBILE}>
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+                <p className="mt-4 mb-4 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
                   <Rich text={copy.heroText} boldClassName="text-white" />
                 </p>
               </Reveal>
               <Reveal delay={0.24} className={HERO_STATIC_MOBILE}>
-                <CheckList items={copy.heroPoints} tone="dark" className="mt-7 sm:text-lg" />
+                <CheckList items={copy.heroPoints} tone="dark" className="mt-2 sm:text-lg" />
               </Reveal>
               <Reveal delay={0.32} className={HERO_STATIC_MOBILE}>
-                <Cta variant="teal" className="mt-9 w-full sm:w-auto">
+                <Cta variant="teal" className="mt-3 mb-3 w-full sm:w-auto">
                   {copy.cta}
                 </Cta>
+                {/* <p className="mt-4 flex items-center justify-center gap-2 text-sm text-white/80 sm:justify-start sm:text-base">
+                  <Zap className="h-4 w-4 shrink-0 fill-current text-teal" aria-hidden="true" />
+                  <span>
+                    <Rich text={copy.heroExpress} boldClassName="text-teal" />
+                  </span>
+                </p> */}
               </Reveal>
             </div>
 
@@ -222,11 +231,11 @@ export function LandingPage({ landing }: { landing: Landing }) {
         </section>
 
         {/* Así hacemos la diferencia */}
-        <section className="py-16 sm:py-24">
+        <section id="diferencia"  className="py-16 sm:py-24">
           <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
             <div>
               <Reveal>
-                <h2 className="font-display text-3xl leading-tight text-navy sm:text-[2.6rem]">{copy.differenceTitle}</h2>
+                <h2  className="font-display text-3xl leading-tight text-navy sm:text-[2.6rem]">{copy.differenceTitle}</h2>
               </Reveal>
               <RevealGroup as="ul" className="mt-8 space-y-3">
                 {copy.differencePoints.map((point, i) => (
@@ -244,6 +253,23 @@ export function LandingPage({ landing }: { landing: Landing }) {
                   </RevealItem>
                 ))}
               </RevealGroup>
+              {/* Informe Express */}
+              <Reveal className="mt-3">
+                <div className="relative isolate flex items-start gap-4 overflow-hidden rounded-2xl bg-navy p-4 text-white shadow-[0_24px_50px_-28px_rgba(46,56,88,0.7)] ring-1 ring-teal/40 sm:p-5">
+                  <div className="absolute -right-10 -top-10 -z-10 h-32 w-32 rounded-full bg-teal/20 blur-2xl max-md:hidden" aria-hidden="true" />
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal text-navy">
+                    <Zap className="h-4 w-4 fill-current" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">{copy.express.question}</p>
+                    <p className="mt-1.5 text-lg font-bold leading-snug sm:text-xl">{copy.express.title}</p>
+                    <p className="mt-1 text-white/85">
+                      <Rich text={copy.express.price} boldClassName="text-teal" />
+                    </p>
+                    <p className="mt-1 text-sm text-white/60">{copy.express.note}</p>
+                  </div>
+                </div>
+              </Reveal>
               <Reveal delay={0.1} className="hidden lg:block">
                 <Cta className="mt-9">{copy.cta}</Cta>
               </Reveal>
@@ -301,7 +327,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
         </section>
 
         {/* Acreditaciones / ¿Por qué elegirnos? */}
-        <section className="py-16 sm:py-24">
+        <section id="acreditaciones" className="py-16 sm:py-24">
           <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
             <div>
               <Reveal>
@@ -309,7 +335,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
                 <h2 className="mt-4 font-display text-3xl leading-tight text-navy sm:text-[2.6rem]">{copy.whyTitle}</h2>
                 <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{copy.whyText}</p>
               </Reveal>
-              <Reveal delay={0.1} className="mt-8 rounded-[2rem] border border-slate-100 bg-ice/60 p-6 sm:p-8">
+              <Reveal  delay={0.1} className="mt-8 rounded-[2rem] border border-slate-100 bg-ice/60 p-6 sm:p-8">
                 <CheckList items={copy.whyPoints} />
               </Reveal>
               <Reveal delay={0.2} className="hidden lg:block">
@@ -341,18 +367,18 @@ export function LandingPage({ landing }: { landing: Landing }) {
         </section>
 
         {/* Testimonios */}
-        <section className="relative isolate overflow-hidden bg-navy py-16 text-white sm:py-24">
+        <section id="testimoniosgoogle" className="relative isolate overflow-hidden bg-navy py-16 text-white sm:py-24">
           <div className="dot-grid absolute inset-0 -z-10 opacity-40 invert" aria-hidden="true" />
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <Reveal className="flex flex-col items-center text-center">
-              <h2 className="max-w-2xl font-display text-3xl leading-tight sm:text-[2.6rem]">{copy.testimonialsTitle}</h2>
+            <Reveal  className="flex flex-col items-center text-center">
+              <h2  className="max-w-2xl font-display text-3xl leading-tight sm:text-[2.6rem]">{copy.testimonialsTitle}</h2>
             </Reveal>
             <RevealGroup className="mt-10 grid gap-4 sm:mt-12 md:grid-cols-3 md:gap-5">
               {copy.testimonials.map((item) => (
                 <RevealItem
                   as="article"
                   key={item.name}
-                  className="flex flex-col rounded-3xl border border-white/10 bg-white/[0.06] p-6 sm:p-7 backdrop-blur transition-colors hover:bg-white/10"
+                  className="flex flex-col rounded-3xl border border-white/10 bg-white/[0.06] p-6 sm:p-7 md:backdrop-blur transition-colors hover:bg-white/10"
                 >
                   <Stars />
                   <h3 className="mt-5 text-lg font-bold text-teal">{item.title}</h3>
@@ -375,10 +401,10 @@ export function LandingPage({ landing }: { landing: Landing }) {
           <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
             <div>
               <Reveal>
-                <p className="inline-flex items-center gap-2 rounded-full bg-slate-600 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-md shadow-slate-600/30">
+                <h2 className="inline-flex items-center gap-2 rounded-full bg-slate-600 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-md shadow-slate-600/30">
                   <MapPin className="h-4 w-4 text-teal" aria-hidden="true" />
                   {copy.locationLabel}
-                </p>
+                </h2>
                 <h2 className="mt-4 font-display text-3xl leading-tight text-navy sm:text-[2.4rem]">{landing.contactTitle}</h2>
                 <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
                   <Rich text={copy.locationText} boldClassName="text-navy" />
@@ -437,7 +463,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
         </section>
 
         {/* Preguntas frecuentes */}
-        <section className="py-16 sm:py-24">
+        <section id="faqs" className="py-16 sm:py-24">
           <div className="mx-auto max-w-3xl px-4 sm:px-6">
             <Reveal className="text-center">
               <h2 className="font-display text-3xl leading-tight text-navy sm:text-[2.6rem]">{copy.faqTitle}</h2>

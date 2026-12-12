@@ -1,24 +1,10 @@
-"use client";
+import type { CSSProperties, ReactNode } from "react";
 
-import type { ReactNode } from "react";
-import { motion, type Variants } from "framer-motion";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
-const VIEWPORT = { once: true, margin: "0px 0px -12% 0px" } as const;
+// Las animaciones de entrada son solo CSS (ver .reveal en globals.css).
+// El script REVEAL_SCRIPT del layout marca con data-in cada bloque cuando entra en pantalla,
+// sin esperar a que cargue React, así el contenido aparece aunque el JS tarde en el móvil.
 
 type Direction = "up" | "left" | "right" | "scale";
-
-const offsets: Record<Direction, { x?: number; y?: number; scale?: number }> = {
-  up: { y: 40 },
-  left: { x: -48 },
-  right: { x: 48 },
-  scale: { scale: 0.92, y: 24 },
-};
-
-const itemVariants = (from: Direction, delay = 0): Variants => ({
-  hidden: { opacity: 0, ...offsets[from] },
-  show: { opacity: 1, x: 0, y: 0, scale: 1, transition: { duration: 0.75, ease: EASE, delay } },
-});
 
 type RevealProps = {
   children: ReactNode;
@@ -30,15 +16,15 @@ type RevealProps = {
 /** Fades and slides a block into place the first time it scrolls into view. */
 export function Reveal({ children, className, from = "up", delay = 0 }: RevealProps) {
   return (
-    <motion.div
-      className={className}
-      variants={itemVariants(from, delay)}
-      initial="hidden"
-      whileInView="show"
-      viewport={VIEWPORT}
+    <div
+      className={className ? `reveal ${className}` : "reveal"}
+      data-from={from}
+      style={delay ? ({ "--reveal-delay": `${delay}s` } as CSSProperties) : undefined}
+    
+      suppressHydrationWarning
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -51,15 +37,9 @@ type RevealGroupProps = {
 
 /** Container whose RevealItem children settle into place one after another. */
 export function RevealGroup({ children, className, as = "div", stagger = 0.1 }: RevealGroupProps) {
-  const Component = as === "ul" ? motion.ul : motion.div;
+  const Component = as;
   return (
-    <Component
-      className={className}
-      variants={{ hidden: {}, show: { transition: { staggerChildren: stagger } } }}
-      initial="hidden"
-      whileInView="show"
-      viewport={VIEWPORT}
-    >
+    <Component className={className} data-reveal-group={stagger} suppressHydrationWarning>
       {children}
     </Component>
   );
@@ -73,10 +53,34 @@ type RevealItemProps = {
 };
 
 export function RevealItem({ children, className, as = "div", from = "up" }: RevealItemProps) {
-  const Component = as === "li" ? motion.li : as === "article" ? motion.article : motion.div;
+  const Component = as;
   return (
-    <Component className={className} variants={itemVariants(from)}>
+    <Component
+      className={className ? `reveal ${className}` : "reveal"}
+      data-from={from}
+      data-reveal-item=""
+      suppressHydrationWarning
+    >
       {children}
     </Component>
   );
 }
+
+/**
+ * Se inserta en el <head>. Activa las animaciones (clase "js") y observa los bloques .reveal;
+ * también los que aparecen después (navegación entre páginas, acordeones, etc.).
+ */
+export const REVEAL_SCRIPT = `(function(){
+var d=document,h=d.documentElement;h.classList.add("js");
+function show(el){el.setAttribute("data-in","")}
+function showGroup(g){var s=parseFloat(g.getAttribute("data-reveal-group"))||0,items=g.querySelectorAll("[data-reveal-item]");
+show(g);for(var i=0;i<items.length;i++){items[i].style.setProperty("--reveal-delay",i*s+"s");show(items[i])}}
+if(!("IntersectionObserver" in window)){h.classList.remove("js");return}
+var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+if(e.target.hasAttribute("data-reveal-group"))showGroup(e.target);else show(e.target)})},{rootMargin:"0px 0px -10% 0px"});
+function scan(){var els=d.querySelectorAll(".reveal:not([data-reveal-item]):not([data-obs]),[data-reveal-group]:not([data-obs])");
+for(var i=0;i<els.length;i++){els[i].setAttribute("data-obs","");io.observe(els[i])}
+var late=d.querySelectorAll("[data-reveal-group][data-in] [data-reveal-item]:not([data-in])");for(var j=0;j<late.length;j++)show(late[j])}
+function start(){scan();new MutationObserver(scan).observe(d.body,{childList:true,subtree:true})}
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",start);else start();
+})();`;
